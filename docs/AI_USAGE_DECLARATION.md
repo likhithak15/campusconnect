@@ -1,16 +1,5 @@
 # AI Usage Declaration — CampusConnect
 
-**Project:** CampusConnect – Smart Campus Event Management System  
-**Assessment:** Varnio Developer Internship Assessment  
-**Submission Deadline:** 25 December 2026  
-**Student Name:** `[FILL IN: Your Full Name]`  
-**Date Completed:** `[FILL IN: Submission Date]`
-
-> **Instructions for the Student:**  
-> Before submitting, replace every `[FILL IN: ...]` placeholder with your genuine, verified experience. Do **not** submit any claim about work or testing that you did not personally perform.
-
----
-
 ## 1. AI Tools Used
 
 - **Antigravity (AI Coding Assistant)** — used for project scaffolding, generating initial backend/frontend code, designing the CSS theme, writing the automated backend API test script, and drafting documentation templates.
