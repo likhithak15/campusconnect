@@ -3,6 +3,12 @@ import { api, getStoredToken, setStoredToken } from '../services/api';
 
 const AuthContext = createContext(null);
 
+export function getHomePathForRole(role) {
+  if (role === 'super_admin' || role === 'admin') return '/admin';
+  if (role === 'club_admin') return '/club-admin';
+  return '/dashboard';
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -48,16 +54,37 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const refreshUser = async () => {
+    try {
+      const data = await api.getMe();
+      setUser(data.user);
+      return data.user;
+    } catch {
+      return null;
+    }
+  };
+
+  const isSuperAdmin = user?.role === 'super_admin' || user?.role === 'admin';
+  const isClubAdmin = user?.role === 'club_admin';
+  const isStudent = user?.role === 'student';
+
   return (
     <AuthContext.Provider
       value={{
         user,
         loading,
         isAuthenticated: Boolean(user),
-        isAdmin: user?.role === 'admin',
+        isSuperAdmin,
+        isClubAdmin,
+        isStudent,
+        // Backward-compatible alias for super admin checks
+        isAdmin: isSuperAdmin,
+        managedClubs: user?.managed_clubs || [],
         login,
         register,
         logout,
+        setUser,
+        refreshUser,
       }}
     >
       {children}

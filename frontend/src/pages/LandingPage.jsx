@@ -5,67 +5,79 @@ import {
   Compass,
   TicketCheck,
   ShieldCheck,
-  Search,
-  CalendarClock,
+  Building2,
+  ClipboardCheck,
   BarChart3,
   Zap,
 } from 'lucide-react';
 import PublicNavbar from '../components/PublicNavbar';
 import EventCard from '../components/EventCard';
+import ClubCard from '../components/ClubCard';
 import { api } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, getHomePathForRole } from '../context/AuthContext';
 
 const FEATURES = [
   {
-    icon: Compass,
-    title: 'Centralized Event Discovery',
+    icon: Building2,
+    title: 'Multi-Club Ecosystem',
     description:
-      'Replace scattered WhatsApp forwards and noticeboards with one searchable, category-organized campus hub.',
+      'Coding, Robotics, GDSC, Photography, Dance, Music, E-Cell, Literary, and Sports clubs — all managed from one unified campus platform.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Event Approval Workflow',
+    description:
+      'Club Admins submit events for review; Super Admins approve or reject with feedback so students only see verified opportunities.',
+  },
+  {
+    icon: Compass,
+    title: 'Unified Student Discovery',
+    description:
+      'Students browse approved events across every club with one account, filtering by club, category, keyword, or date.',
   },
   {
     icon: TicketCheck,
-    title: 'One-Click Registration',
+    title: 'Live Seat Tracking',
     description:
-      'Real-time seat tracking with automatic duplicate prevention, deadline validation, and instant cancellation.',
-  },
-  {
-    icon: CalendarClock,
-    title: 'Personal Participation Tracker',
-    description:
-      'Keep every registered workshop, hackathon, and seminar organized with dates, venues, and live status badges.',
-  },
-  {
-    icon: Search,
-    title: 'Smart Filtering & Search',
-    description:
-      'Filter opportunities by keyword, category, exact date, or upcoming vs. past timeline in milliseconds.',
+      'Duplicate prevention, deadline enforcement, instant cancellation, and accurate seat counts backed directly by SQLite.',
   },
   {
     icon: ShieldCheck,
-    title: 'Role-Based Admin Console',
+    title: 'Isolated Club Security',
     description:
-      'Dedicated administrator portal for creating, editing, and deleting events with strict access control.',
+      'Strict server-side role & ownership guards ensure Club Admins only view, edit, and export their own club’s data.',
   },
   {
     icon: BarChart3,
-    title: 'Live Capacity Analytics',
+    title: 'Analytics & CSV Export',
     description:
-      'Monitor total registrations, category engagement, seat utilization, and export participant lists to CSV.',
+      'College-wide oversight for Super Admins and club-scoped engagement metrics with one-click CSV exports for Club Admins.',
   },
 ];
 
 export default function LandingPage() {
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [events, setEvents] = useState([]);
+  const [clubs, setClubs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api
-      .getEvents({ timeframe: 'upcoming' })
-      .then((data) => setEvents((data.events || []).slice(0, 3)))
-      .catch(() => setEvents([]))
+    Promise.all([
+      api.getEvents({ timeframe: 'upcoming' }),
+      api.getClubs(),
+    ])
+      .then(([evData, clubData]) => {
+        setEvents((evData.events || []).slice(0, 3));
+        setClubs((clubData.clubs || []).slice(0, 3));
+      })
+      .catch(() => {
+        setEvents([]);
+        setClubs([]);
+      })
       .finally(() => setLoading(false));
   }, []);
+
+  const homePath = getHomePathForRole(user?.role);
 
   return (
     <div className="landing-page">
@@ -75,25 +87,22 @@ export default function LandingPage() {
         <div className="hero-inner">
           <div className="hero-eyebrow">
             <Zap size={14} />
-            One Campus. Every Opportunity. One Platform.
+            One Campus. Every Club. One Platform.
           </div>
 
           <h1 className="hero-title">
-            Discover and manage every campus event <span className="accent">without the chaos.</span>
+            Centralized multi-club events <span className="accent">built for modern campuses.</span>
           </h1>
 
           <p className="hero-subtitle">
-            CampusConnect brings hackathons, workshops, seminars, cultural fests, and competitions
-            into a single modern platform — built for students and event organizers.
+            CampusConnect connects students, independent Club Admins, and College Administrators
+            in one secure platform with club management, event approvals, live seats, and analytics.
           </p>
 
           <div className="hero-actions">
             {isAuthenticated ? (
-              <Link
-                to={isAdmin ? '/admin' : '/dashboard'}
-                className="btn btn-primary btn-lg"
-              >
-                Open {isAdmin ? 'Admin Console' : 'Student Dashboard'}
+              <Link to={homePath} className="btn btn-primary btn-lg">
+                Open Dashboard
                 <ArrowRight size={17} />
               </Link>
             ) : (
@@ -114,19 +123,19 @@ export default function LandingPage() {
       <section className="landing-section">
         <div className="section-header">
           <div>
-            <h2 className="section-title">Featured Upcoming Events</h2>
+            <h2 className="section-title">Featured Approved Events</h2>
             <p className="section-sub">
-              Live opportunities straight from the CampusConnect database.
+              Verified opportunities across active campus clubs.
             </p>
           </div>
-          <Link to={isAuthenticated ? '/events' : '/login'} className="btn btn-secondary btn-sm">
+          <Link to="/events" className="btn btn-secondary btn-sm">
             Explore All Events
             <ArrowRight size={14} />
           </Link>
         </div>
 
         {loading ? (
-          <div className="loading-screen" style={{ minHeight: 200 }}>
+          <div className="loading-screen" style={{ minHeight: 180 }}>
             <div className="spinner" />
             <span>Loading upcoming events...</span>
           </div>
@@ -143,12 +152,35 @@ export default function LandingPage() {
         )}
       </section>
 
+      {clubs.length > 0 && (
+        <section className="landing-section" style={{ paddingTop: 10 }}>
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Active Campus Clubs</h2>
+              <p className="section-sub">
+                Discover communities organizing workshops, hackathons, and cultural fests.
+              </p>
+            </div>
+            <Link to="/clubs" className="btn btn-secondary btn-sm">
+              View All Clubs
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="clubs-grid">
+            {clubs.map((club) => (
+              <ClubCard key={club.id} club={club} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="landing-section" style={{ paddingTop: 12 }}>
         <div className="section-header">
           <div>
             <h2 className="section-title">Built for real campus workflows</h2>
             <p className="section-sub">
-              Clean architecture, secure authentication, and end-to-end event management.
+              Three roles, isolated club permissions, and end-to-end event approval.
             </p>
           </div>
         </div>
@@ -168,8 +200,8 @@ export default function LandingPage() {
 
       <footer className="landing-footer">
         <div className="landing-footer-inner">
-          <span>CampusConnect — Smart Campus Event Management System</span>
-          <span>Varnio Developer Internship Assessment Project</span>
+          <span>CampusConnect — Centralized Multi-Club Campus Event Management Platform</span>
+          <span>React · Vite · Flask · SQLAlchemy · SQLite</span>
         </div>
       </footer>
     </div>

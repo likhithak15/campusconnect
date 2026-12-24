@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   XCircle,
   AlertCircle,
+  Building2,
 } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -21,6 +22,7 @@ import CategoryBanner from '../components/CategoryBanner';
 import ConfirmModal from '../components/ConfirmModal';
 import {
   formatDate,
+  getApprovalBadge,
   getEventStatusBadge,
   getFillPercent,
 } from '../utils/eventHelpers';
@@ -28,10 +30,11 @@ import {
 export default function EventDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated, isSuperAdmin } = useAuth();
   const { showToast } = useToast();
 
   const [event, setEvent] = useState(null);
+  const [canManage, setCanManage] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
@@ -43,6 +46,7 @@ export default function EventDetailPage() {
     try {
       const data = await api.getEvent(id);
       setEvent(data.event);
+      setCanManage(Boolean(data.can_manage));
     } catch (err) {
       setError(err.message || 'Event not found.');
     } finally {
@@ -94,21 +98,16 @@ export default function EventDetailPage() {
     </div>
   ) : error || !event ? (
     <div className="card" style={{ textAlign: 'center', padding: 48 }}>
-      <AlertCircle size={28} color="#f87171" style={{ marginBottom: 12 }} />
+      <AlertCircle size={28} color="var(--danger)" style={{ marginBottom: 12 }} />
       <h2 style={{ fontSize: 18 }}>{error || 'Event not found'}</h2>
-      <Link to={isAuthenticated ? '/events' : '/'} className="btn btn-secondary btn-sm" style={{ marginTop: 16 }}>
+      <Link to="/events" className="btn btn-secondary btn-sm" style={{ marginTop: 16 }}>
         <ArrowLeft size={14} /> Back to Events
       </Link>
     </div>
   ) : (
     <div>
-      <Link
-        to={isAuthenticated ? '/events' : '/'}
-        className="btn btn-ghost btn-sm"
-        style={{ marginBottom: 18, paddingLeft: 6 }}
-      >
-        <ArrowLeft size={15} />
-        Back to Events
+      <Link to="/events" className="btn btn-ghost btn-sm" style={{ marginBottom: 18, paddingLeft: 6 }}>
+        <ArrowLeft size={15} /> Back to Events
       </Link>
 
       <div className="detail-layout">
@@ -122,10 +121,32 @@ export default function EventDetailPage() {
               <span className={`badge badge-${getEventStatusBadge(event).tone}`}>
                 {getEventStatusBadge(event).label}
               </span>
-              <span className="text-muted" style={{ fontSize: '12.5px' }}>
-                Organized by <strong style={{ color: 'var(--text-primary)' }}>{event.organizer}</strong>
-              </span>
+              {canManage && event.approval_status !== 'approved' && (
+                <span className={`badge badge-${getApprovalBadge(event.approval_status).tone}`}>
+                  {getApprovalBadge(event.approval_status).label}
+                </span>
+              )}
+              {event.club_id ? (
+                <Link
+                  to={`/clubs/${event.club_id}`}
+                  className="text-accent"
+                  style={{ fontSize: '12.5px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                >
+                  <Building2 size={13} /> {event.club_name}
+                </Link>
+              ) : (
+                <span className="text-muted" style={{ fontSize: '12.5px' }}>
+                  Organized by <strong style={{ color: 'var(--text-primary)' }}>{event.organizer}</strong>
+                </span>
+              )}
             </div>
+
+            {event.approval_status === 'rejected' && event.rejection_reason && (
+              <div className="rejection-callout" style={{ marginTop: 14 }}>
+                <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                <div><strong>Rejection Reason:</strong> {event.rejection_reason}</div>
+              </div>
+            )}
 
             <h1 className="detail-title">{event.title}</h1>
             <p className="detail-description">{event.description}</p>
@@ -197,7 +218,17 @@ export default function EventDetailPage() {
             </p>
           </div>
 
-          {event.user_registration_status === 'registered' ? (
+          {event.approval_status !== 'approved' ? (
+            <div className="info-callout">
+              <AlertCircle size={16} />
+              <span>Registrations open automatically once this event is approved by the Super Admin.</span>
+            </div>
+          ) : event.event_status === 'cancelled' ? (
+            <div className="form-error-banner">
+              <AlertCircle size={16} />
+              <span>This event has been cancelled by the organizers.</span>
+            </div>
+          ) : event.user_registration_status === 'registered' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div
                 style={{
@@ -224,8 +255,7 @@ export default function EventDetailPage() {
                   onClick={() => setConfirmCancelOpen(true)}
                   disabled={actionLoading}
                 >
-                  <XCircle size={16} />
-                  Cancel Registration
+                  <XCircle size={16} /> Cancel Registration
                 </button>
               )}
 
@@ -239,7 +269,7 @@ export default function EventDetailPage() {
               <span>This event has already concluded.</span>
             </div>
           ) : event.deadline_passed ? (
-            <div className="form-error-banner" style={{ background: 'var(--warning-soft)', borderColor: 'rgba(251,191,36,0.28)', color: '#fde68a' }}>
+            <div className="form-error-banner" style={{ background: 'var(--warning-soft)', borderColor: 'rgba(251,191,36,0.28)', color: 'var(--warning)' }}>
               <CalendarClock size={16} />
               <span>The registration deadline has passed.</span>
             </div>
@@ -264,10 +294,10 @@ export default function EventDetailPage() {
             </button>
           )}
 
-          {isAdmin && (
+          {canManage && (
             <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--border-subtle)' }}>
-              <Link to="/admin/events" className="btn btn-ghost btn-sm btn-block">
-                Manage Event in Admin Console
+              <Link to={isSuperAdmin ? '/admin/events' : '/club-admin/events'} className="btn btn-ghost btn-sm btn-block">
+                Manage Event in {isSuperAdmin ? 'Admin Console' : 'Club Workspace'}
               </Link>
             </div>
           )}
@@ -277,7 +307,7 @@ export default function EventDetailPage() {
       <ConfirmModal
         open={confirmCancelOpen}
         title="Cancel Registration?"
-        description={`Are you sure you want to cancel your spot for "${event.title}"? Your seat will be released immediately for other students.`}
+        description={`Cancel your spot for "${event.title}"? Your seat will be released immediately.`}
         confirmLabel="Yes, Cancel Registration"
         loading={actionLoading}
         onConfirm={handleCancel}
@@ -289,7 +319,6 @@ export default function EventDetailPage() {
   if (isAuthenticated) {
     return <AppShell>{content}</AppShell>;
   }
-
   return (
     <div className="landing-page">
       <PublicNavbar />

@@ -1,8 +1,8 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, getHomePathForRole } from '../context/AuthContext';
 
-export default function ProtectedRoute({ children, requireAdmin = false }) {
-  const { isAuthenticated, isAdmin, loading } = useAuth();
+export default function ProtectedRoute({ children, allowedRoles = null, requireAdmin = false }) {
+  const { user, isAuthenticated, isSuperAdmin, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -18,8 +18,15 @@ export default function ProtectedRoute({ children, requireAdmin = false }) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (requireAdmin && !isAdmin) {
-    return <Navigate to="/dashboard" replace />;
+  if (requireAdmin && !isSuperAdmin) {
+    return <Navigate to={getHomePathForRole(user?.role)} replace />;
+  }
+
+  if (allowedRoles && allowedRoles.length > 0) {
+    const effectiveRole = user?.role === 'admin' ? 'super_admin' : user?.role;
+    if (!allowedRoles.includes(effectiveRole)) {
+      return <Navigate to={getHomePathForRole(effectiveRole)} replace />;
+    }
   }
 
   return children;

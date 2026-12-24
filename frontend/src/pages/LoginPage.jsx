@@ -7,11 +7,14 @@ import {
   AlertCircle,
   ArrowRight,
   ShieldCheck,
-  TicketCheck,
+  Building2,
   Compass,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, getHomePathForRole } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+
+const SHOW_DEMO_ACCOUNTS =
+  import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_ACCOUNTS === 'true';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -34,11 +37,22 @@ export default function LoginPage() {
     try {
       const user = await login(email.trim(), password);
       showToast(`Welcome back, ${user.name}!`, 'success');
-      if (user.role === 'admin') {
-        navigate(from && from.startsWith('/admin') ? from : '/admin', { replace: true });
-      } else {
-        navigate(from && !from.startsWith('/admin') ? from : '/dashboard', { replace: true });
+      const roleHome = getHomePathForRole(user.role);
+      if (from) {
+        if (user.role === 'super_admin' && from.startsWith('/admin')) {
+          navigate(from, { replace: true });
+          return;
+        }
+        if (user.role === 'club_admin' && from.startsWith('/club-admin')) {
+          navigate(from, { replace: true });
+          return;
+        }
+        if (user.role === 'student' && !from.startsWith('/admin') && !from.startsWith('/club-admin')) {
+          navigate(from, { replace: true });
+          return;
+        }
       }
+      navigate(roleHome, { replace: true });
     } catch (err) {
       setError(err.message || 'Invalid email or password.');
     } finally {
@@ -64,25 +78,25 @@ export default function LoginPage() {
 
         <div>
           <h1 className="auth-side-headline">
-            One Campus. Every Opportunity. <span className="text-accent">One Platform.</span>
+            One Campus. Every Club. <span className="text-accent">One Platform.</span>
           </h1>
           <p className="auth-side-desc">
-            Stay ahead of every hackathon, technical workshop, seminar, and cultural fest without
-            digging through chat threads.
+            A unified platform for College Administrators, Club Admins, and Students — with
+            club-isolated permissions and structured event approvals.
           </p>
 
           <div className="auth-highlights">
             <div className="auth-highlight">
-              <span className="auth-highlight-icon"><Compass size={16} /></span>
-              <span>Discover and filter events in real time</span>
-            </div>
-            <div className="auth-highlight">
-              <span className="auth-highlight-icon"><TicketCheck size={16} /></span>
-              <span>Track seats, deadlines, and your registrations</span>
-            </div>
-            <div className="auth-highlight">
               <span className="auth-highlight-icon"><ShieldCheck size={16} /></span>
-              <span>Role-based access for students and administrators</span>
+              <span>Super Admin oversight across every club and event</span>
+            </div>
+            <div className="auth-highlight">
+              <span className="auth-highlight-icon"><Building2 size={16} /></span>
+              <span>Dedicated Club Admin dashboards with strict access control</span>
+            </div>
+            <div className="auth-highlight">
+              <span className="auth-highlight-icon"><Compass size={16} /></span>
+              <span>Unified student portal to explore all approved clubs &amp; events</span>
             </div>
           </div>
         </div>
@@ -102,7 +116,7 @@ export default function LoginPage() {
           </Link>
 
           <h2 className="auth-card-title">Welcome back</h2>
-          <p className="auth-card-sub">Sign in to access your events dashboard.</p>
+          <p className="auth-card-sub">Sign in to open your role-specific dashboard.</p>
 
           <form className="auth-form" onSubmit={handleSubmit}>
             {error && (
@@ -159,25 +173,34 @@ export default function LoginPage() {
             </Link>
           </p>
 
-          <div className="demo-box">
-            <div className="demo-box-title">Quick-Fill Demo Accounts (Local Assessment)</div>
-            <div className="demo-btn-row">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => fillDemo('student@campusconnect.edu', 'Student@123')}
-              >
-                Fill Student Demo
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => fillDemo('admin@campusconnect.edu', 'Admin@123')}
-              >
-                Fill Admin Demo
-              </button>
+          {SHOW_DEMO_ACCOUNTS && (
+            <div className="demo-box">
+              <div className="demo-box-title">Quick-Fill Local Demo Accounts</div>
+              <div className="demo-btn-row" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => fillDemo('student@campusconnect.edu', 'Student@123')}
+                >
+                  Student
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => fillDemo('coding.admin@campusconnect.edu', 'Club@123')}
+                >
+                  Club Admin
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-purple btn-sm"
+                  onClick={() => fillDemo('admin@campusconnect.edu', 'Admin@123')}
+                >
+                  Super Admin
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

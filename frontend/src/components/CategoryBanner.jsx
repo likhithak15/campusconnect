@@ -36,7 +36,7 @@ export default function CategoryBanner({ event, showDatePill = true, height }) {
     <div
       className="event-banner"
       style={{
-        background: hasImage ? '#0e1114' : meta.gradient,
+        background: hasImage ? 'var(--bg-input)' : meta.gradient,
         height: height || undefined,
       }}
     >

@@ -1,5 +1,5 @@
 /**
- * Shared formatting helpers and category metadata for CampusConnect.
+ * Shared formatting helpers, category metadata, and status badges for CampusConnect.
  */
 
 export const EVENT_CATEGORIES = [
@@ -10,60 +10,140 @@ export const EVENT_CATEGORIES = [
   'Competition',
   'Cultural',
   'Startup',
+  'Sports',
+  'Music',
+  'Dance',
+  'Photography',
+  'Literary',
+];
+
+export const CLUB_CATEGORIES = [
+  'Coding',
+  'Robotics',
+  'AI & Data',
+  'Technical',
+  'Photography',
+  'Dance',
+  'Music',
+  'Cultural',
+  'Entrepreneurship',
+  'Literary',
+  'Sports',
+  'Design',
 ];
 
 export const CATEGORY_META = {
   Hackathon: {
-    color: '#a3e635',
-    bg: 'rgba(163, 230, 53, 0.12)',
-    border: 'rgba(163, 230, 53, 0.30)',
-    gradient: 'linear-gradient(135deg, #1b2810 0%, #111510 55%, #0c0d0f 100%)',
+    color: '#22d3ee',
+    bg: 'rgba(34, 211, 238, 0.12)',
+    border: 'rgba(34, 211, 238, 0.30)',
+    gradient: 'linear-gradient(135deg, #0b2b3d 0%, #0d1a2e 55%, #080d1a 100%)',
   },
   Workshop: {
     color: '#38bdf8',
     bg: 'rgba(56, 189, 248, 0.12)',
     border: 'rgba(56, 189, 248, 0.28)',
-    gradient: 'linear-gradient(135deg, #0d2230 0%, #10171f 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #0d2542 0%, #0f172a 55%, #080d1a 100%)',
   },
   Technical: {
     color: '#818cf8',
     bg: 'rgba(129, 140, 248, 0.12)',
     border: 'rgba(129, 140, 248, 0.28)',
-    gradient: 'linear-gradient(135deg, #1a1c36 0%, #121421 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #1b1e42 0%, #10162c 55%, #080d1a 100%)',
+  },
+  Coding: {
+    color: '#22d3ee',
+    bg: 'rgba(34, 211, 238, 0.12)',
+    border: 'rgba(34, 211, 238, 0.30)',
+    gradient: 'linear-gradient(135deg, #0b2b3d 0%, #0e192b 55%, #080d1a 100%)',
+  },
+  Robotics: {
+    color: '#60a5fa',
+    bg: 'rgba(96, 165, 250, 0.12)',
+    border: 'rgba(96, 165, 250, 0.28)',
+    gradient: 'linear-gradient(135deg, #10254a 0%, #0f172a 55%, #080d1a 100%)',
+  },
+  'AI & Data': {
+    color: '#a78bfa',
+    bg: 'rgba(167, 139, 250, 0.14)',
+    border: 'rgba(167, 139, 250, 0.30)',
+    gradient: 'linear-gradient(135deg, #24194a 0%, #131630 55%, #080d1a 100%)',
   },
   Seminar: {
     color: '#fbbf24',
     bg: 'rgba(251, 191, 36, 0.12)',
     border: 'rgba(251, 191, 36, 0.28)',
-    gradient: 'linear-gradient(135deg, #2b210d 0%, #17150f 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #2d2210 0%, #14192a 55%, #080d1a 100%)',
   },
   Competition: {
     color: '#fb7185',
     bg: 'rgba(251, 113, 133, 0.12)',
     border: 'rgba(251, 113, 133, 0.28)',
-    gradient: 'linear-gradient(135deg, #2d131a 0%, #181114 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #321526 0%, #14162c 55%, #080d1a 100%)',
   },
   Cultural: {
     color: '#c084fc',
     bg: 'rgba(192, 132, 252, 0.12)',
     border: 'rgba(192, 132, 252, 0.28)',
-    gradient: 'linear-gradient(135deg, #241333 0%, #16111e 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #291645 0%, #13162d 55%, #080d1a 100%)',
+  },
+  Dance: {
+    color: '#e879f9',
+    bg: 'rgba(232, 121, 249, 0.12)',
+    border: 'rgba(232, 121, 249, 0.28)',
+    gradient: 'linear-gradient(135deg, #301440 0%, #14162b 55%, #080d1a 100%)',
+  },
+  Music: {
+    color: '#a78bfa',
+    bg: 'rgba(167, 139, 250, 0.12)',
+    border: 'rgba(167, 139, 250, 0.28)',
+    gradient: 'linear-gradient(135deg, #211645 0%, #12172b 55%, #080d1a 100%)',
+  },
+  Photography: {
+    color: '#34d399',
+    bg: 'rgba(52, 211, 153, 0.12)',
+    border: 'rgba(52, 211, 153, 0.28)',
+    gradient: 'linear-gradient(135deg, #0d2e2b 0%, #0e1a28 55%, #080d1a 100%)',
+  },
+  Entrepreneurship: {
+    color: '#2dd4bf',
+    bg: 'rgba(45, 212, 191, 0.12)',
+    border: 'rgba(45, 212, 191, 0.28)',
+    gradient: 'linear-gradient(135deg, #0c2e33 0%, #0e1929 55%, #080d1a 100%)',
   },
   Startup: {
     color: '#2dd4bf',
     bg: 'rgba(45, 212, 191, 0.12)',
     border: 'rgba(45, 212, 191, 0.28)',
-    gradient: 'linear-gradient(135deg, #0d2724 0%, #101918 55%, #0c0d0f 100%)',
+    gradient: 'linear-gradient(135deg, #0c2e33 0%, #0e1929 55%, #080d1a 100%)',
+  },
+  Literary: {
+    color: '#f59e0b',
+    bg: 'rgba(245, 158, 11, 0.12)',
+    border: 'rgba(245, 158, 11, 0.28)',
+    gradient: 'linear-gradient(135deg, #2b2110 0%, #13182b 55%, #080d1a 100%)',
+  },
+  Sports: {
+    color: '#4ade80',
+    bg: 'rgba(74, 222, 128, 0.12)',
+    border: 'rgba(74, 222, 128, 0.28)',
+    gradient: 'linear-gradient(135deg, #0f2f21 0%, #0f1a28 55%, #080d1a 100%)',
+  },
+  Design: {
+    color: '#f472b6',
+    bg: 'rgba(244, 114, 182, 0.12)',
+    border: 'rgba(244, 114, 182, 0.28)',
+    gradient: 'linear-gradient(135deg, #32162d 0%, #12172b 55%, #080d1a 100%)',
   },
 };
 
 export function getCategoryMeta(category) {
   return (
     CATEGORY_META[category] || {
-      color: '#a3e635',
-      bg: 'rgba(163, 230, 53, 0.12)',
-      border: 'rgba(163, 230, 53, 0.28)',
-      gradient: 'linear-gradient(135deg, #1b2214 0%, #121417 55%, #0c0d0f 100%)',
+      color: '#22d3ee',
+      bg: 'rgba(34, 211, 238, 0.12)',
+      border: 'rgba(34, 211, 238, 0.28)',
+      gradient: 'linear-gradient(135deg, #0f243a 0%, #111827 55%, #080d1a 100%)',
     }
   );
 }
@@ -108,10 +188,19 @@ export function getFillPercent(registered, capacity) {
 }
 
 export function getEventStatusBadge(event) {
+  if (event.approval_status === 'pending') {
+    return { label: 'Pending Approval', tone: 'warning' };
+  }
+  if (event.approval_status === 'rejected') {
+    return { label: 'Rejected', tone: 'danger' };
+  }
+  if (event.event_status === 'cancelled') {
+    return { label: 'Cancelled', tone: 'danger' };
+  }
   if (event.user_registration_status === 'registered') {
     return { label: 'Registered', tone: 'accent' };
   }
-  if (event.is_past) {
+  if (event.is_past || event.event_status === 'completed') {
     return { label: 'Completed', tone: 'muted' };
   }
   if (event.is_full) {
@@ -126,25 +215,27 @@ export function getEventStatusBadge(event) {
   return { label: 'Open', tone: 'success' };
 }
 
-export function exportRegistrationsToCsv(registrations) {
-  const headers = ['Registration ID', 'Student Name', 'Student Email', 'Event Title', 'Category', 'Event Date', 'Registered On', 'Status'];
-  const rows = registrations.map((reg) => [
-    reg.id,
-    reg.student?.name || '',
-    reg.student?.email || '',
-    reg.event?.title || '',
-    reg.event?.category || '',
-    reg.event?.event_date || '',
-    reg.registration_date ? formatDateTime(reg.registration_date) : '',
-    reg.status,
-  ]);
-  const escape = (val) => `"${String(val).replace(/"/g, '""')}"`;
-  const csv = [headers.map(escape).join(','), ...rows.map((r) => r.map(escape).join(','))].join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `campusconnect-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
-  link.click();
-  URL.revokeObjectURL(url);
+export function getApprovalBadge(status) {
+  if (status === 'approved') return { label: 'Approved', tone: 'success' };
+  if (status === 'rejected') return { label: 'Rejected', tone: 'danger' };
+  return { label: 'Pending Approval', tone: 'warning' };
+}
+
+export function getClubStatusBadge(status) {
+  if (status === 'approved') return { label: 'Approved', tone: 'success' };
+  if (status === 'pending') return { label: 'Pending', tone: 'warning' };
+  if (status === 'rejected') return { label: 'Rejected', tone: 'danger' };
+  return { label: 'Inactive', tone: 'muted' };
+}
+
+export function getRoleLabel(role) {
+  if (role === 'super_admin' || role === 'admin') return 'Super Admin';
+  if (role === 'club_admin') return 'Club Admin';
+  return 'Student';
+}
+
+export function getRoleBadgeTone(role) {
+  if (role === 'super_admin' || role === 'admin') return 'purple';
+  if (role === 'club_admin') return 'accent';
+  return 'muted';
 }

@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Subtle Blueprint Dot Grid -->
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#223350" opacity="0.55"/>
+    </pattern>
+
+    <!-- Subtle Soft Shadow for Primary Layer Containers -->
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#060B14" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Clip Paths for Razor-Clean Rounded Accent Strips -->
+    <clipPath id="clipL2">
+      <rect x="248" y="206" width="1608" height="132" rx="14"/>
+    </clipPath>
+    <clipPath id="clipL4">
+      <rect x="248" y="450" width="1608" height="244" rx="14"/>
+    </clipPath>
+    <clipPath id="clipL6">
+      <rect x="382" y="808" width="1340" height="110" rx="14"/>
+    </clipPath>
+
+    <!-- Arrow Markers -->
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 8.6 5 L 1 8.8 L 2.8 5 Z" fill="#36D9F5"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 8.6 5 L 1 8.8 L 2.8 5 Z" fill="#9274FF"/>
+    </marker>
+
+    <!-- Subtle Linear Gradients (Minimal, Clean) -->
+    <linearGradient id="accentCyanViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#36D9F5"/>
+      <stop offset="100%" stop-color="#9274FF"/>
+    </linearGradient>
+    <linearGradient id="dbCylTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#223B5E"/>
+      <stop offset="100%" stop-color="#192D4A"/>
+    </linearGradient>
+
+    <style>
+      text { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #36D9F5; }
+      .title { font-size: 31px; font-weight: 700; fill: #F3F6FC; letter-spacing: -0.3px; }
+      .layer-num { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; fill: #36D9F5; }
+      .layer-num-v { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; fill: #9274FF; }
+      .layer-name { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #A9B8CE; }
+      .container-title { font-size: 18px; font-weight: 700; fill: #F3F6FC; }
+      .card-title { font-size: 14px; font-weight: 600; fill: #F3F6FC; }
+      .card-title-sm { font-size: 13px; font-weight: 600; fill: #F3F6FC; }
+      .card-sub { font-size: 11.5px; font-weight: 400; fill: #A9B8CE; }
+      .flow-label-c { font-size: 11.5px; font-weight: 600; fill: #36D9F5; }
+      .flow-label-v { font-size: 11.5px; font-weight: 600; fill: #9274FF; }
+      .tag-text { font-size: 10.5px; font-weight: 600; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+
+  <!-- ==================== BACKGROUND ==================== -->
+  <rect width="1920" height="1080" fill="#101A2C"/>
+  <rect width="1920" height="1080" fill="url(#dotGrid)"/>
+
+  <!-- Subtle top accent bar spanning canvas -->
+  <rect x="0" y="0" width="1920" height="4" fill="url(#accentCyanViolet)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header">
+    <!-- Left Logo Mark -->
+    <rect x="64" y="25" width="44" height="44" rx="10" fill="#17243A" stroke="#36D9F5" stroke-width="1.6"/>
+    <path d="M77 52 L86 38 L95 52 M80.5 47 H91.5" fill="none" stroke="#36D9F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="38" r="2.2" fill="#9274FF"/>
+    <circle cx="77" cy="52" r="2.2" fill="#36D9F5"/>
+    <circle cx="95" cy="52" r="2.2" fill="#36D9F5"/>
+
+    <!-- Heading Text -->
+    <text x="122" y="38" class="eyebrow">SMART CAMPUS EVENT MANAGEMENT SYSTEM</text>
+    <text x="122" y="68" class="title">CampusConnect – System Architecture</text>
+
+    <!-- Right Legend Pill (right edge locked to x = 1856) -->
+    <rect x="1392" y="27" width="464" height="40" rx="10" fill="#17243A" stroke="#283C5E" stroke-width="1.2"/>
+    <line x1="1414" y1="47" x2="1442" y2="47" stroke="#36D9F5" stroke-width="2" marker-end="url(#arrowCyan)"/>
+    <text x="1450" y="51" font-size="12" font-weight="500" fill="#F3F6FC">Request / Data Flow</text>
+    <line x1="1584" y1="36" x2="1584" y2="58" stroke="#283C5E" stroke-width="1"/>
+    <line x1="1600" y1="47" x2="1628" y2="47" stroke="#9274FF" stroke-width="2" marker-end="url(#arrowViolet)"/>
+    <text x="1636" y="51" font-size="12" font-weight="500" fill="#F3F6FC">Response / Return</text>
+    <line x1="1760" y1="36" x2="1760" y2="58" stroke="#283C5E" stroke-width="1"/>
+    <line x1="1774" y1="47" x2="1796" y2="47" stroke="#6D86AB" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="1802" y="51" font-size="11.5" font-weight="500" fill="#A9B8CE">Deploy</text>
+
+    <!-- Header Divider Line (x = 64 .. 1856) -->
+    <line x1="64" y1="86" x2="1856" y2="86" stroke="#243757" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== LEFT LAYER RAIL (x = 64 .. 212) ==================== -->
+  <g id="layer-rail">
+    <line x1="138" y1="128" x2="138" y2="882" stroke="#1E304C" stroke-width="1.5" stroke-dasharray="3 4"/>
+
+    <!-- L1 -->
+    <rect x="64" y="119" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="127" width="32" height="20" rx="5" fill="#1D3350"/>
+    <text x="88" y="141" text-anchor="middle" class="layer-num">L1</text>
+    <text x="114" y="141" class="layer-name">USERS</text>
+
+    <!-- L2 -->
+    <rect x="64" y="253" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="261" width="32" height="20" rx="5" fill="#133348"/>
+    <text x="88" y="275" text-anchor="middle" class="layer-num">L2</text>
+    <text x="114" y="275" class="layer-name">FRONTEND</text>
+
+    <!-- L3 -->
+    <rect x="64" y="376" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="384" width="32" height="20" rx="5" fill="#232049"/>
+    <text x="88" y="398" text-anchor="middle" class="layer-num-v">L3</text>
+    <text x="114" y="398" class="layer-name">API COMM.</text>
+
+    <!-- L4 -->
+    <rect x="64" y="553" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="561" width="32" height="20" rx="5" fill="#232049"/>
+    <text x="88" y="575" text-anchor="middle" class="layer-num-v">L4</text>
+    <text x="114" y="575" class="layer-name">BACKEND</text>
+
+    <!-- L5 -->
+    <rect x="64" y="732" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="740" width="32" height="20" rx="5" fill="#133348"/>
+    <text x="88" y="754" text-anchor="middle" class="layer-num">L5</text>
+    <text x="114" y="754" class="layer-name">ORM</text>
+
+    <!-- L6 -->
+    <rect x="64" y="848" width="148" height="36" rx="8" fill="#142136" stroke="#293E60" stroke-width="1"/>
+    <rect x="72" y="856" width="32" height="20" rx="5" fill="#133348"/>
+    <text x="88" y="870" text-anchor="middle" class="layer-num">L6</text>
+    <text x="114" y="870" class="layer-name">DATABASE</text>
+  </g>
+
+  <!-- Main architecture column: x = 248 .. 1856 (width = 1608, exact center = 1052, exact 64px outer margins) -->
+
+  <!-- ==================== LAYER 1: USERS ==================== -->
+  <g id="layer-1-users" filter="url(#cardShadow)">
+    <!-- Student Card -->
+    <rect x="640" y="104" width="332" height="66" rx="12" fill="#17243A" stroke="#36D9F5" stroke-width="1.5"/>
+    <circle cx="680" cy="137" r="20" fill="#123044" stroke="#36D9F5" stroke-width="1.2"/>
+    <circle cx="680" cy="131" r="5.5" fill="none" stroke="#36D9F5" stroke-width="1.8"/>
+    <path d="M669.5 147 C669.5 140.5 690.5 140.5 690.5 147" fill="none" stroke="#36D9F5" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="714" y="133" font-size="16" font-weight="700" fill="#F3F6FC">Student</text>
+    <text x="714" y="152" class="card-sub">Discovers &amp; registers for campus events</text>
+
+    <!-- Administrator Card -->
+    <rect x="1132" y="104" width="332" height="66" rx="12" fill="#17243A" stroke="#9274FF" stroke-width="1.5"/>
+    <circle cx="1172" cy="137" r="20" fill="#231E46" stroke="#9274FF" stroke-width="1.2"/>
+    <path d="M1172 125 L1181 128.5 V136 C1181 142 1176.8 146.5 1172 148.5 C1167.2 146.5 1163 142 1163 136 V128.5 Z" fill="none" stroke="#9274FF" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M1168.5 137 L1171 139.5 L1176 134" fill="none" stroke="#9274FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1206" y="133" font-size="16" font-weight="700" fill="#F3F6FC">Administrator</text>
+    <text x="1206" y="152" class="card-sub">Creates, updates &amp; manages events</text>
+  </g>
+
+  <!-- Subtle badge between users -->
+  <rect x="988" y="124" width="128" height="26" rx="13" fill="#132035" stroke="#2B4061" stroke-width="1"/>
+  <text x="1052" y="141" text-anchor="middle" font-size="10.5" font-weight="600" fill="#A9B8CE">Same Web App</text>
+
+  <!-- Arrows: Layer 1 -> Layer 2 -->
+  <g id="arrows-l1-l2">
+    <line x1="806" y1="170" x2="806" y2="201" stroke="#36D9F5" stroke-width="2" marker-end="url(#arrowCyan)"/>
+    <text x="794" y="191" text-anchor="end" class="flow-label-c">Student Interaction</text>
+    <line x1="1298" y1="170" x2="1298" y2="201" stroke="#9274FF" stroke-width="2" marker-end="url(#arrowViolet)"/>
+    <text x="1310" y="191" text-anchor="start" class="flow-label-v">Admin Interaction</text>
+  </g>
+
+  <!-- ==================== LAYER 2: FRONTEND ==================== -->
+  <g id="layer-2-frontend" filter="url(#cardShadow)">
+    <rect x="248" y="206" width="1608" height="132" rx="14" fill="#17243A" stroke="#36D9F5" stroke-width="1.6"/>
+    <!-- Razor-clean clipped top cyan accent bar -->
+    <g clip-path="url(#clipL2)">
+      <rect x="248" y="206" width="1608" height="4.5" fill="#36D9F5"/>
+    </g>
+
+    <!-- Layer 2 Header -->
+    <rect x="272" y="222" width="28" height="28" rx="7" fill="#123044" stroke="#36D9F5" stroke-width="1.2"/>
+    <rect x="279" y="229" width="14" height="14" rx="2.5" fill="none" stroke="#36D9F5" stroke-width="1.6"/>
+    <line x1="279" y1="234" x2="293" y2="234" stroke="#36D9F5" stroke-width="1.4"/>
+    <text x="312" y="242" class="container-title">Frontend – React + Vite</text>
+
+    <!-- Right-side pill tag -->
+    <rect x="1572" y="223" width="260" height="25" rx="12" fill="#112035" stroke="#284162" stroke-width="1"/>
+    <text x="1702" y="240" text-anchor="middle" font-size="11.5" font-weight="500" fill="#A9B8CE">Unified Interface for Student &amp; Admin</text>
+
+    <!-- 5 Internal Frontend Cards (total inside: x = 272 .. 1832 = 1560px; 4 gaps of 18 = 72; cards sum = 1488) -->
+    <!-- Card 1: User Interface (w=264) -->
+    <rect x="272" y="262" width="264" height="60" rx="9" fill="#101A2C" stroke="#2A4266" stroke-width="1.2"/>
+    <rect x="286" y="278" width="28" height="28" rx="7" fill="#162840"/>
+    <rect x="293" y="285" width="14" height="14" rx="2" fill="none" stroke="#36D9F5" stroke-width="1.5"/>
+    <line x1="293" y1="290" x2="307" y2="290" stroke="#36D9F5" stroke-width="1.3"/>
+    <line x1="298.5" y1="290" x2="298.5" y2="299" stroke="#36D9F5" stroke-width="1.3"/>
+    <text x="326" y="288" class="card-title">User Interface</text>
+    <text x="326" y="306" class="card-sub">Views, Forms &amp; Navigation</text>
+
+    <!-- Card 2: Student Dashboard (w=280) -->
+    <rect x="554" y="262" width="280" height="60" rx="9" fill="#101A2C" stroke="#2A4266" stroke-width="1.2"/>
+    <rect x="568" y="278" width="28" height="28" rx="7" fill="#162840"/>
+    <circle cx="582" cy="288" r="3.8" fill="none" stroke="#36D9F5" stroke-width="1.5"/>
+    <path d="M574.5 299 C574.5 294.5 589.5 294.5 589.5 299" fill="none" stroke="#36D9F5" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="608" y="288" class="card-title">Student Dashboard</text>
+    <text x="608" y="306" class="card-sub">Registered Events &amp; Status</text>
+
+    <!-- Card 3: Admin Dashboard (w=280) -->
+    <rect x="852" y="262" width="280" height="60" rx="9" fill="#101A2C" stroke="#352B63" stroke-width="1.2"/>
+    <rect x="866" y="278" width="28" height="28" rx="7" fill="#1F1B3F"/>
+    <rect x="873" y="286" width="5" height="12" rx="1" fill="none" stroke="#9274FF" stroke-width="1.4"/>
+    <rect x="881" y="283" width="5" height="15" rx="1" fill="none" stroke="#9274FF" stroke-width="1.4"/>
+    <text x="906" y="288" class="card-title">Admin Dashboard</text>
+    <text x="906" y="306" class="card-sub">Event Controls &amp; Oversight</text>
+
+    <!-- Card 4: Event Discovery and Registration (w=360) -->
+    <rect x="1150" y="262" width="360" height="60" rx="9" fill="#101A2C" stroke="#2A4266" stroke-width="1.2"/>
+    <rect x="1164" y="278" width="28" height="28" rx="7" fill="#162840"/>
+    <rect x="1171" y="286" width="14" height="12.5" rx="2" fill="none" stroke="#36D9F5" stroke-width="1.5"/>
+    <line x1="1174.5" y1="283.5" x2="1174.5" y2="287" stroke="#36D9F5" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="1181.5" y1="283.5" x2="1181.5" y2="287" stroke="#36D9F5" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="1171" y1="290.5" x2="1185" y2="290.5" stroke="#36D9F5" stroke-width="1.2"/>
+    <text x="1204" y="288" class="card-title">Event Discovery and Registration</text>
+    <text x="1204" y="306" class="card-sub">Browse, Filter &amp; Enroll in Campus Events</text>
+
+    <!-- Card 5: API Communication (api.js) (w=304, Cyan Highlight) -->
+    <rect x="1528" y="262" width="304" height="60" rx="9" fill="#102135" stroke="#36D9F5" stroke-width="1.5"/>
+    <rect x="1542" y="278" width="28" height="28" rx="7" fill="#123449"/>
+    <path d="M1552.5 287 L1548 292 L1552.5 297 M1559.5 287 L1564 292 L1559.5 297" fill="none" stroke="#36D9F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1582" y="288" class="card-title">API Communication (api.js)</text>
+    <text x="1582" y="306" class="card-sub">Centralized REST Client Module</text>
+
+    <!-- Subtle connectors between frontend cards -->
+    <line x1="536" y1="292" x2="554" y2="292" stroke="#314B70" stroke-width="1.4"/>
+    <line x1="834" y1="292" x2="852" y2="292" stroke="#314B70" stroke-width="1.4"/>
+    <line x1="1132" y1="292" x2="1150" y2="292" stroke="#314B70" stroke-width="1.4"/>
+    <line x1="1510" y1="292" x2="1526" y2="292" stroke="#36D9F5" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  </g>
+
+  <!-- ==================== ARROWS: L2 <-> L3 ==================== -->
+  <g id="arrows-l2-l3">
+    <line x1="952" y1="338" x2="952" y2="362" stroke="#36D9F5" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+    <text x="938" y="355" text-anchor="end" class="flow-label-c">HTTP Requests</text>
+    <line x1="1152" y1="366" x2="1152" y2="342" stroke="#9274FF" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+    <text x="1166" y="355" text-anchor="start" class="flow-label-v">HTTP Responses</text>
+  </g>
+
+  <!-- ==================== LAYER 3: API COMMUNICATION ==================== -->
+  <g id="layer-3-api" filter="url(#cardShadow)">
+    <rect x="652" y="366" width="800" height="56" rx="28" fill="#17243A" stroke="url(#accentCyanViolet)" stroke-width="1.8"/>
+    <circle cx="688" cy="394" r="18" fill="#122842" stroke="#36D9F5" stroke-width="1.2"/>
+    <path d="M681 390 H695 M691.5 386.5 L695 390 L691.5 393.5" fill="none" stroke="#36D9F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M695 398 H681 M684.5 394.5 L681 398 L684.5 401.5" fill="none" stroke="#9274FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="1052" y="391" text-anchor="middle" font-size="16" font-weight="700" fill="#F3F6FC">HTTP / REST API Requests and Responses</text>
+    <text x="1052" y="409" text-anchor="middle" class="card-sub">Bidirectional communication between React frontend and Flask backend</text>
+
+    <rect x="1348" y="381" width="84" height="26" rx="13" fill="#101A2C" stroke="#31476B" stroke-width="1"/>
+    <text x="1390" y="398" text-anchor="middle" font-size="11" font-weight="700" fill="#36D9F5">REST ↓↑</text>
+  </g>
+
+  <!-- ==================== ARROWS: L3 <-> L4 ==================== -->
+  <g id="arrows-l3-l4">
+    <line x1="952" y1="422" x2="952" y2="446" stroke="#36D9F5" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+    <text x="938" y="439" text-anchor="end" class="flow-label-c">API Requests</text>
+    <line x1="1152" y1="450" x2="1152" y2="426" stroke="#9274FF" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+    <text x="1166" y="439" text-anchor="start" class="flow-label-v">API Responses</text>
+  </g>
+
+  <!-- ==================== LAYER 4: BACKEND ==================== -->
+  <g id="layer-4-backend" filter="url(#cardShadow)">
+    <rect x="248" y="450" width="1608" height="244" rx="14" fill="#17243A" stroke="#9274FF" stroke-width="1.6"/>
+    <!-- Razor-clean clipped top violet accent bar -->
+    <g clip-path="url(#clipL4)">
+      <rect x="248" y="450" width="1608" height="4.5" fill="#9274FF"/>
+    </g>
+
+    <!-- Layer 4 Header -->
+    <rect x="272" y="466" width="28" height="28" rx="7" fill="#231E46" stroke="#9274FF" stroke-width="1.2"/>
+    <rect x="279" y="473" width="14" height="6" rx="1.2" fill="none" stroke="#9274FF" stroke-width="1.4"/>
+    <rect x="279" y="481" width="14" height="6" rx="1.2" fill="none" stroke="#9274FF" stroke-width="1.4"/>
+    <circle cx="282.5" cy="476" r="0.9" fill="#9274FF"/>
+    <circle cx="282.5" cy="484" r="0.9" fill="#9274FF"/>
+    <text x="312" y="486" class="container-title">Backend – Python + Flask</text>
+
+    <!-- Right-side purpose note pill -->
+    <rect x="1400" y="467" width="432" height="25" rx="12" fill="#111E33" stroke="#312C5C" stroke-width="1"/>
+    <text x="1616" y="484" text-anchor="middle" font-size="11.5" font-weight="500" fill="#A9B8CE">Processes requests  ·  Validates operations  ·  Manages user access</text>
+
+    <!-- Internal Stages span x = 352 .. 1704 (width = 1352, balanced left/right rails) -->
+
+    <!-- === Stage A: Flask Routes === -->
+    <rect x="352" y="502" width="1352" height="44" rx="9" fill="#101A2C" stroke="#355078" stroke-width="1.3"/>
+    <rect x="366" y="511" width="26" height="26" rx="6" fill="#172A44"/>
+    <circle cx="374" cy="524" r="2.2" fill="#36D9F5"/>
+    <circle cx="384" cy="519" r="2" fill="#36D9F5"/>
+    <circle cx="384" cy="529" r="2" fill="#9274FF"/>
+    <path d="M376.2 524 L382 519 M376.2 524 L382 529" stroke="#A9B8CE" stroke-width="1.2"/>
+    <text x="404" y="529" class="card-title">Flask Routes</text>
+    <text x="530" y="529" class="card-sub">Handles incoming REST endpoints, parses requests, and returns formatted HTTP responses</text>
+    <rect x="1572" y="513" width="116" height="22" rx="11" fill="#13253E" stroke="#2D4A73" stroke-width="1"/>
+    <text x="1630" y="528" text-anchor="middle" class="tag-text" fill="#36D9F5">ENTRY &amp; EXIT</text>
+
+    <!-- Arrow Stage A -> Stage B -->
+    <line x1="1052" y1="546" x2="1052" y2="561" stroke="#36D9F5" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+    <!-- === Stage B: Authentication & JWT Security Gate === -->
+    <rect x="352" y="563" width="1352" height="50" rx="10" fill="#191B36" stroke="#9274FF" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <!-- Sub-card B1: Authentication and Authorization -->
+    <rect x="366" y="571" width="668" height="34" rx="7" fill="#101A2C" stroke="#534299" stroke-width="1.1"/>
+    <path d="M388 579 L396 582 V588 C396 593 392.4 596.3 388 597.8 C383.6 596.3 380 593 380 588 V582 Z" fill="none" stroke="#9274FF" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="410" y="593" class="card-title-sm">Authentication and Authorization</text>
+    <text x="646" y="593" class="card-sub">Verifies identity &amp; enforces Student / Admin access rules</text>
+
+    <!-- Connector between B1 & B2 -->
+    <line x1="1036" y1="588" x2="1068" y2="588" stroke="#9274FF" stroke-width="1.8" marker-start="url(#arrowViolet)" marker-end="url(#arrowViolet)"/>
+
+    <!-- Sub-card B2: JWT Authentication -->
+    <rect x="1070" y="571" width="618" height="34" rx="7" fill="#101A2C" stroke="#9274FF" stroke-width="1.3"/>
+    <circle cx="1094" cy="588" r="4.8" fill="none" stroke="#9274FF" stroke-width="1.6"/>
+    <path d="M1098.8 588 H1109 M1105 588 V592 M1108.5 588 V591" stroke="#9274FF" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="1122" y="593" class="card-title-sm">JWT Authentication</text>
+    <text x="1268" y="593" class="card-sub">Issues &amp; validates signed access tokens (stateless)</text>
+
+    <!-- Arrow Stage B -> Stage C -->
+    <line x1="1052" y1="613" x2="1052" y2="628" stroke="#36D9F5" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+    <!-- === Stage C: Application Logic === -->
+    <rect x="352" y="630" width="1352" height="52" rx="10" fill="#122036" stroke="#2D4A73" stroke-width="1.3"/>
+    <rect x="366" y="640" width="26" height="32" rx="6" fill="#123044"/>
+    <circle cx="379" cy="656" r="5" fill="none" stroke="#36D9F5" stroke-width="1.6"/>
+    <path d="M379 647.5 V650 M379 662 V664.5 M370.5 656 H373 M385 656 H387.5 M373 650 L374.8 651.8 M383.2 660.2 L385 662 M385 650 L383.2 651.8 M374.8 660.2 L373 662" stroke="#36D9F5" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="404" y="652" class="card-title">Application Logic</text>
+    <text x="404" y="669" class="card-sub">Core processing &amp; validation</text>
+
+    <!-- Arrow Application Logic -> Management Modules -->
+    <line x1="622" y1="656" x2="650" y2="656" stroke="#36D9F5" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+
+    <!-- Module 1: Event Management -->
+    <rect x="654" y="638" width="504" height="36" rx="8" fill="#101A2C" stroke="#36D9F5" stroke-width="1.2"/>
+    <rect x="668" y="646" width="20" height="20" rx="5" fill="#123044"/>
+    <rect x="672" y="651" width="12" height="10" rx="1.5" fill="none" stroke="#36D9F5" stroke-width="1.3"/>
+    <line x1="672" y1="654.5" x2="684" y2="654.5" stroke="#36D9F5" stroke-width="1.1"/>
+    <text x="698" y="660" class="card-title-sm">Event Management</text>
+    <text x="844" y="660" class="card-sub">Create, update, publish &amp; query events</text>
+
+    <!-- Module 2: Registration Management -->
+    <rect x="1178" y="638" width="510" height="36" rx="8" fill="#101A2C" stroke="#9274FF" stroke-width="1.2"/>
+    <rect x="1192" y="646" width="20" height="20" rx="5" fill="#231E46"/>
+    <rect x="1197" y="650" width="10" height="12" rx="1.5" fill="none" stroke="#9274FF" stroke-width="1.3"/>
+    <path d="M1199.5 656.5 L1201.5 658.5 L1205 654.5" fill="none" stroke="#9274FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1222" y="660" class="card-title-sm">Registration Management</text>
+    <text x="1404" y="660" class="card-sub">Enrollments, duplicates &amp; status tracking</text>
+
+    <!-- Left-side Request Flow Rail (vertical arrow points DOWN into Stage C, clean rotated text without sideways glyph) -->
+    <path d="M352 524 H304 V656 H348" fill="none" stroke="#36D9F5" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#arrowCyan)"/>
+    <rect x="288" y="546" width="28" height="88" rx="6" fill="#112238" stroke="#2D4A73" stroke-width="1"/>
+    <text x="306" y="590" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#36D9F5" transform="rotate(-90 306 590)">REQUEST FLOW</text>
+
+    <!-- Right-side Response Return Rail (arrow returns UP into Flask Routes) -->
+    <path d="M1704 656 H1784 V524 H1708" fill="none" stroke="#9274FF" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowViolet)"/>
+    <rect x="1744" y="572" width="80" height="34" rx="6" fill="#1D1A38" stroke="#9274FF" stroke-width="1"/>
+    <text x="1784" y="587" text-anchor="middle" font-size="10" font-weight="700" fill="#9274FF">RESPONSE</text>
+    <text x="1784" y="599" text-anchor="middle" font-size="9.5" fill="#A9B8CE">Return ↑</text>
+  </g>
+
+  <!-- ==================== ARROWS: L4 <-> L5 ==================== -->
+  <g id="arrows-l4-l5">
+    <line x1="952" y1="694" x2="952" y2="718" stroke="#36D9F5" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+    <text x="938" y="711" text-anchor="end" class="flow-label-c">Database Operations</text>
+    <line x1="1152" y1="722" x2="1152" y2="698" stroke="#9274FF" stroke-width="2" marker-end="url(#arrowViolet)"/>
+    <text x="1166" y="711" text-anchor="start" class="flow-label-v">Returned Data</text>
+  </g>
+
+  <!-- ==================== LAYER 5: ORM ==================== -->
+  <g id="layer-5-orm" filter="url(#cardShadow)">
+    <rect x="462" y="722" width="1180" height="56" rx="12" fill="#17243A" stroke="#36D9F5" stroke-width="1.5"/>
+    <rect x="484" y="734" width="32" height="32" rx="8" fill="#123044" stroke="#36D9F5" stroke-width="1.1"/>
+    <path d="M492 746 L500 742 L508 746 L500 750 Z" fill="none" stroke="#36D9F5" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M492 750.5 L500 754.5 L508 750.5 M492 754.5 L500 758.5 L508 754.5" fill="none" stroke="#36D9F5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="532" y="747" font-size="16" font-weight="700" fill="#F3F6FC">SQLAlchemy ORM</text>
+    <text x="532" y="765" class="card-sub">Object-Relational Mapping — handles all database operations between Flask backend and SQLite</text>
+
+    <rect x="1448" y="737" width="174" height="26" rx="13" fill="#101A2C" stroke="#2D4A73" stroke-width="1"/>
+    <text x="1535" y="754" text-anchor="middle" font-size="11" font-weight="600" fill="#36D9F5">Python Models ⇄ SQL</text>
+  </g>
+
+  <!-- ==================== ARROWS: L5 <-> L6 ==================== -->
+  <g id="arrows-l5-l6">
+    <line x1="952" y1="778" x2="952" y2="804" stroke="#36D9F5" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+    <text x="938" y="796" text-anchor="end" class="flow-label-c">Read / Write Queries</text>
+    <line x1="1152" y1="808" x2="1152" y2="782" stroke="#9274FF" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+    <text x="1166" y="796" text-anchor="start" class="flow-label-v">Query Results</text>
+  </g>
+
+  <!-- ==================== LAYER 6: DATABASE ==================== -->
+  <g id="layer-6-database" filter="url(#cardShadow)">
+    <rect x="382" y="808" width="1340" height="110" rx="14" fill="#17243A" stroke="#36D9F5" stroke-width="1.6"/>
+    <!-- Razor-clean clipped left cyan accent bar -->
+    <g clip-path="url(#clipL6)">
+      <rect x="382" y="808" width="4.5" height="110" fill="#36D9F5"/>
+    </g>
+
+    <!-- Database Cylinder Icon -->
+    <g transform="translate(418, 830)">
+      <path d="M0 12 V52 C0 58.6 13.4 64 30 64 C46.6 64 60 58.6 60 52 V12" fill="#122C42" stroke="#36D9F5" stroke-width="2"/>
+      <ellipse cx="30" cy="12" rx="30" ry="11" fill="url(#dbCylTop)" stroke="#36D9F5" stroke-width="2"/>
+      <path d="M0 26 C0 32.6 13.4 38 30 38 C46.6 38 60 32.6 60 26" fill="none" stroke="#36D9F5" stroke-width="1.7"/>
+      <path d="M0 40 C0 46.6 13.4 52 30 52 C46.6 52 60 46.6 60 40" fill="none" stroke="#36D9F5" stroke-width="1.7"/>
+    </g>
+
+    <!-- Database Label -->
+    <text x="502" y="857" font-size="20" font-weight="700" fill="#F3F6FC">SQLite Database</text>
+    <text x="502" y="879" font-size="12.5" fill="#A9B8CE">Relational Data Store</text>
+    <text x="502" y="897" font-size="11" font-weight="600" fill="#36D9F5">Accessed only via SQLAlchemy ORM</text>
+
+    <!-- Vertical Divider -->
+    <line x1="752" y1="826" x2="752" y2="900" stroke="#284062" stroke-width="1.2"/>
+
+    <!-- Table 1: Users -->
+    <rect x="780" y="828" width="290" height="70" rx="10" fill="#101A2C" stroke="#2A4266" stroke-width="1.3"/>
+    <rect x="796" y="846" width="34" height="34" rx="8" fill="#123044"/>
+    <rect x="804" y="855" width="18" height="16" rx="2" fill="none" stroke="#36D9F5" stroke-width="1.4"/>
+    <line x1="804" y1="860" x2="822" y2="860" stroke="#36D9F5" stroke-width="1.3"/>
+    <line x1="810" y1="860" x2="810" y2="871" stroke="#36D9F5" stroke-width="1.1"/>
+    <text x="844" y="859" font-size="15" font-weight="700" fill="#F3F6FC">Users</text>
+    <text x="844" y="878" class="card-sub">Student &amp; Admin accounts</text>
+
+    <!-- Table 2: Events -->
+    <rect x="1090" y="828" width="290" height="70" rx="10" fill="#101A2C" stroke="#352B63" stroke-width="1.3"/>
+    <rect x="1106" y="846" width="34" height="34" rx="8" fill="#1F1B3F"/>
+    <rect x="1114" y="855" width="18" height="16" rx="2" fill="none" stroke="#9274FF" stroke-width="1.4"/>
+    <line x1="1114" y1="860" x2="1132" y2="860" stroke="#9274FF" stroke-width="1.3"/>
+    <line x1="1120" y1="860" x2="1120" y2="871" stroke="#9274FF" stroke-width="1.1"/>
+    <text x="1154" y="859" font-size="15" font-weight="700" fill="#F3F6FC">Events</text>
+    <text x="1154" y="878" class="card-sub">Event details &amp; schedules</text>
+
+    <!-- Table 3: Registrations -->
+    <rect x="1400" y="828" width="290" height="70" rx="10" fill="#101A2C" stroke="#2A4266" stroke-width="1.3"/>
+    <rect x="1416" y="846" width="34" height="34" rx="8" fill="#123044"/>
+    <rect x="1424" y="855" width="18" height="16" rx="2" fill="none" stroke="#36D9F5" stroke-width="1.4"/>
+    <line x1="1424" y1="860" x2="1442" y2="860" stroke="#36D9F5" stroke-width="1.3"/>
+    <line x1="1430" y1="860" x2="1430" y2="871" stroke="#36D9F5" stroke-width="1.1"/>
+    <text x="1464" y="859" font-size="15" font-weight="700" fill="#F3F6FC">Registrations</text>
+    <text x="1464" y="878" class="card-sub">Student event enrollments</text>
+  </g>
+
+  <!-- ==================== DEPLOYMENT SEPARATOR ==================== -->
+  <g id="deployment-separator">
+    <line x1="64" y1="946" x2="906" y2="946" stroke="#31476B" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <rect x="920" y="933" width="264" height="26" rx="13" fill="#101A2C" stroke="#3A547D" stroke-width="1.2"/>
+    <text x="1052" y="950" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.6" fill="#A9B8CE">DEPLOYMENT INFORMATION</text>
+    <line x1="1198" y1="946" x2="1856" y2="946" stroke="#31476B" stroke-width="1.4" stroke-dasharray="6 5"/>
+  </g>
+
+  <!-- ==================== DEPLOYMENT SECTION (x = 248 .. 1856, w = 1608) ==================== -->
+  <g id="deployment-section">
+    <rect x="64" y="976" width="148" height="58" rx="10" fill="#132035" stroke="#283C5E" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <text x="138" y="1000" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#A9B8CE">HOSTING &amp;</text>
+    <text x="138" y="1018" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#36D9F5">INFRASTRUCTURE</text>
+
+    <rect x="248" y="968" width="1608" height="76" rx="12" fill="#132035" stroke="#2C4266" stroke-width="1.3" stroke-dasharray="5 4"/>
+
+    <!-- Deploy Card 1: Frontend Hosting: Vercel (x=272, w=502) -->
+    <rect x="272" y="980" width="502" height="52" rx="9" fill="#17243A" stroke="#2A4266" stroke-width="1.2"/>
+    <rect x="288" y="990" width="32" height="32" rx="8" fill="#123044"/>
+    <path d="M297 1011 H311 C313.5 1011 315 1009.2 315 1007.2 C315 1005.3 313.6 1003.7 311.8 1003.5 C311.2 1000.6 308.7 998.5 305.5 998.5 C302.5 998.5 300 1000.6 299.3 1003.5 C296.8 1003.6 295 1005.4 295 1007.5 C295 1009.5 296 1011 297 1011 Z" fill="none" stroke="#36D9F5" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="334" y="1001" font-size="11.5" font-weight="500" fill="#A9B8CE">Frontend Hosting</text>
+    <text x="334" y="1021" font-size="16" font-weight="700" fill="#F3F6FC">Vercel</text>
+    <rect x="644" y="994" width="110" height="24" rx="12" fill="#101A2C" stroke="#294469" stroke-width="1"/>
+    <text x="699" y="1010" text-anchor="middle" font-size="11" font-weight="600" fill="#36D9F5">React + Vite</text>
+
+    <!-- Deploy Card 2: Backend Hosting: Render (x=801, w=502) -->
+    <rect x="801" y="980" width="502" height="52" rx="9" fill="#17243A" stroke="#352B63" stroke-width="1.2"/>
+    <rect x="817" y="990" width="32" height="32" rx="8" fill="#231E46"/>
+    <rect x="824" y="997" width="18" height="7" rx="1.5" fill="none" stroke="#9274FF" stroke-width="1.5"/>
+    <rect x="824" y="1007" width="18" height="7" rx="1.5" fill="none" stroke="#9274FF" stroke-width="1.5"/>
+    <circle cx="828" cy="1000.5" r="1" fill="#9274FF"/>
+    <circle cx="828" cy="1010.5" r="1" fill="#9274FF"/>
+    <text x="863" y="1001" font-size="11.5" font-weight="500" fill="#A9B8CE">Backend Hosting</text>
+    <text x="863" y="1021" font-size="16" font-weight="700" fill="#F3F6FC">Render</text>
+    <rect x="1167" y="994" width="116" height="24" rx="12" fill="#101A2C" stroke="#3A316B" stroke-width="1"/>
+    <text x="1225" y="1010" text-anchor="middle" font-size="11" font-weight="600" fill="#9274FF">Python + Flask</text>
+
+    <!-- Deploy Card 3: Database: SQLite (x=1330, w=502) -->
+    <rect x="1330" y="980" width="502" height="52" rx="9" fill="#17243A" stroke="#2A4266" stroke-width="1.2"/>
+    <rect x="1346" y="990" width="32" height="32" rx="8" fill="#123044"/>
+    <ellipse cx="1362" cy="999" rx="8.5" ry="3.2" fill="none" stroke="#36D9F5" stroke-width="1.5"/>
+    <path d="M1353.5 999 V1012 C1353.5 1013.8 1357.3 1015.2 1362 1015.2 C1366.7 1015.2 1370.5 1013.8 1370.5 1012 V999" fill="none" stroke="#36D9F5" stroke-width="1.5"/>
+    <path d="M1353.5 1005.5 C1353.5 1007.3 1357.3 1008.7 1362 1008.7 C1366.7 1008.7 1370.5 1007.3 1370.5 1005.5" fill="none" stroke="#36D9F5" stroke-width="1.3"/>
+    <text x="1392" y="1001" font-size="11.5" font-weight="500" fill="#A9B8CE">Database</text>
+    <text x="1392" y="1021" font-size="16" font-weight="700" fill="#F3F6FC">SQLite</text>
+    <rect x="1686" y="994" width="126" height="24" rx="12" fill="#101A2C" stroke="#294469" stroke-width="1"/>
+    <text x="1749" y="1010" text-anchor="middle" font-size="11" font-weight="600" fill="#36D9F5">SQLAlchemy ORM</text>
+  </g>
+
+  <!-- Subtle Footer Caption -->
+  <text x="1052" y="1066" text-anchor="middle" font-size="10.5" fill="#687D9C">CampusConnect  ·  Layered Web Architecture  ·  No direct Frontend-to-Database access  ·  All API traffic mediated by Flask &amp; REST</text>
+</svg>

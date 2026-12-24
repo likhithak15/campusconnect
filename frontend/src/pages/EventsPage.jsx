@@ -2,22 +2,36 @@ import { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, RotateCcw, CalendarX2 } from 'lucide-react';
 import { api } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+import AppShell from '../components/AppShell';
+import PublicNavbar from '../components/PublicNavbar';
 import EventCard from '../components/EventCard';
 import EmptyState from '../components/EmptyState';
 import { EVENT_CATEGORIES } from '../utils/eventHelpers';
 
 export default function EventsPage() {
+  const { isAuthenticated } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || 'all';
+  const initialClub = searchParams.get('club_id') || 'all';
 
   const [events, setEvents] = useState([]);
+  const [clubs, setClubs] = useState([]);
   const [categories, setCategories] = useState(EVENT_CATEGORIES);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState(initialCategory);
+  const [clubId, setClubId] = useState(initialClub);
   const [dateFilter, setDateFilter] = useState('');
   const [timeframe, setTimeframe] = useState('upcoming');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    api
+      .getClubs()
+      .then((data) => setClubs(data.clubs || []))
+      .catch((err) => setError((prev) => prev || err.message || 'Could not load club filter options.'));
+  }, []);
 
   const fetchEvents = useCallback(async () => {
     setLoading(true);
@@ -26,6 +40,7 @@ export default function EventsPage() {
       const data = await api.getEvents({
         search: search.trim(),
         category,
+        club_id: clubId,
         date: dateFilter,
         timeframe,
       });
@@ -38,7 +53,7 @@ export default function EventsPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, category, dateFilter, timeframe]);
+  }, [search, category, clubId, dateFilter, timeframe]);
 
   useEffect(() => {
     const timer = setTimeout(fetchEvents, 180);
@@ -47,31 +62,39 @@ export default function EventsPage() {
 
   const handleCategoryChange = (cat) => {
     setCategory(cat);
-    if (cat === 'all') {
-      searchParams.delete('category');
-    } else {
-      searchParams.set('category', cat);
-    }
-    setSearchParams(searchParams, { replace: true });
+    const next = new URLSearchParams(searchParams);
+    if (cat === 'all') next.delete('category');
+    else next.set('category', cat);
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleClubChange = (cid) => {
+    setClubId(cid);
+    const next = new URLSearchParams(searchParams);
+    if (cid === 'all') next.delete('club_id');
+    else next.set('club_id', cid);
+    setSearchParams(next, { replace: true });
   };
 
   const handleReset = () => {
     setSearch('');
     setCategory('all');
+    setClubId('all');
     setDateFilter('');
     setTimeframe('upcoming');
     setSearchParams({}, { replace: true });
   };
 
-  const hasActiveFilters = search || category !== 'all' || dateFilter || timeframe !== 'upcoming';
+  const hasActiveFilters =
+    search || category !== 'all' || clubId !== 'all' || dateFilter || timeframe !== 'upcoming';
 
-  return (
+  const content = (
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Discover Events</h1>
+          <h1 className="page-title">Explore Events</h1>
           <p className="page-subtitle">
-            Browse workshops, hackathons, seminars, and cultural fests across campus.
+            Browse approved workshops, hackathons, seminars, and cultural fests across all clubs.
           </p>
         </div>
 
@@ -96,17 +119,29 @@ export default function EventsPage() {
       </div>
 
       <div className="filter-bar">
-        <div className="filter-controls">
+        <div className="filter-controls-5">
           <div className="input-with-icon">
             <span className="input-icon"><Search size={16} /></span>
             <input
               type="search"
               className="input"
-              placeholder="Search by event name, topic, venue, or organizer..."
+              placeholder="Search event title, venue, or club..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
+
+          <select
+            className="select"
+            value={clubId}
+            onChange={(e) => handleClubChange(e.target.value)}
+            aria-label="Filter by club"
+          >
+            <option value="all">All Clubs</option>
+            {clubs.map((c) => (
+              <option key={c.id} value={String(c.id)}>{c.club_name}</option>
+            ))}
+          </select>
 
           <select
             className="select"
@@ -175,8 +210,8 @@ export default function EventsPage() {
       ) : events.length === 0 ? (
         <EmptyState
           icon={CalendarX2}
-          title="No matching events found"
-          description="Try adjusting your search query, category filter, or switching between Upcoming and Past events."
+          title="No matching approved events"
+          description="Try clearing a filter or switching between Upcoming and Past events."
           action={
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
               Clear All Filters
@@ -196,6 +231,16 @@ export default function EventsPage() {
           </div>
         </>
       )}
+    </div>
+  );
+
+  if (isAuthenticated) {
+    return <AppShell>{content}</AppShell>;
+  }
+  return (
+    <div className="landing-page">
+      <PublicNavbar />
+      <main className="page-container">{content}</main>
     </div>
   );
 }

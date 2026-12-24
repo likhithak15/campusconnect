@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, AlertCircle } from 'lucide-react';
+import { X, AlertCircle, Info } from 'lucide-react';
 import { EVENT_CATEGORIES } from '../utils/eventHelpers';
 
 const EMPTY_FORM = {
@@ -13,9 +13,20 @@ const EMPTY_FORM = {
   registration_deadline: '',
   capacity: 50,
   image_url: '',
+  club_id: '',
+  approval_status: 'approved',
 };
 
-export default function EventFormModal({ open, event, onClose, onSubmit, submitting }) {
+export default function EventFormModal({
+  open,
+  event,
+  onClose,
+  onSubmit,
+  submitting,
+  clubs = [],
+  lockedClub = null,
+  isSuperAdmin = false,
+}) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState('');
 
@@ -33,19 +44,36 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
           registration_deadline: event.registration_deadline || '',
           capacity: event.capacity ?? 50,
           image_url: event.image_url || '',
+          club_id: event.club_id ? String(event.club_id) : '',
+          approval_status: event.approval_status || 'approved',
         });
       } else {
-        setForm(EMPTY_FORM);
+        const defaultClub = lockedClub || (clubs.length > 0 ? clubs[0] : null);
+        setForm({
+          ...EMPTY_FORM,
+          club_id: defaultClub ? String(defaultClub.id) : '',
+          organizer: defaultClub ? defaultClub.club_name : '',
+          approval_status: isSuperAdmin ? 'approved' : 'pending',
+        });
       }
       setError('');
     }
-  }, [open, event]);
+  }, [open, event, clubs, lockedClub, isSuperAdmin]);
 
   if (!open) return null;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      const next = { ...prev, [name]: value };
+      if (name === 'club_id' && value) {
+        const matched = clubs.find((c) => String(c.id) === String(value));
+        if (matched && (!prev.organizer || clubs.some((c) => c.club_name === prev.organizer))) {
+          next.organizer = matched.club_name;
+        }
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -69,25 +97,40 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
     }
 
     try {
-      await onSubmit({
+      const payload = {
         ...form,
         capacity: Number(form.capacity),
-      });
+        club_id: lockedClub ? lockedClub.id : form.club_id ? Number(form.club_id) : null,
+      };
+      if (event?.approval_status === 'rejected' && !isSuperAdmin) {
+        payload.resubmit = true;
+      }
+      await onSubmit(payload);
     } catch (err) {
       setError(err.message || 'Could not save event.');
     }
   };
+
+  const isRejectedEdit = event?.approval_status === 'rejected' && !isSuperAdmin;
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
           <div>
-            <h3 className="modal-title">{event ? 'Edit Event' : 'Create New Event'}</h3>
-            <p className="panel-subtitle">
+            <h3 className="modal-title">
               {event
-                ? 'Update event details, schedule, or seat capacity.'
-                : 'Publish a new event directly to the student portal.'}
+                ? isRejectedEdit
+                  ? 'Edit & Resubmit Event'
+                  : 'Edit Event'
+                : isSuperAdmin
+                ? 'Create Campus Event'
+                : 'Submit New Event'}
+            </h3>
+            <p className="panel-subtitle">
+              {isSuperAdmin
+                ? 'Publish directly or assign to any approved club.'
+                : 'New events are sent to the Super Admin for approval before appearing to students.'}
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close modal">
@@ -102,6 +145,70 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
                 <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>{error}</span>
               </div>
+            )}
+
+            {isRejectedEdit && event?.rejection_reason && (
+              <div className="rejection-callout">
+                <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <strong>Previous Rejection Reason:</strong> {event.rejection_reason}
+                </div>
+              </div>
+            )}
+
+            {!isSuperAdmin && !event && (
+              <div className="info-callout">
+                <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>
+                  This event will be created with status <strong>Pending Approval</strong> and
+                  become visible to students once reviewed by the Super Admin.
+                </span>
+              </div>
+            )}
+
+            {lockedClub ? (
+              <div className="field">
+                <label className="field-label">Organizing Club</label>
+                <input className="input" value={lockedClub.club_name} disabled />
+              </div>
+            ) : (
+              isSuperAdmin &&
+              clubs.length > 0 && (
+                <div className="form-grid-2">
+                  <div className="field">
+                    <label className="field-label" htmlFor="club_id">Assign to Club</label>
+                    <select
+                      id="club_id"
+                      name="club_id"
+                      className="select"
+                      value={form.club_id}
+                      onChange={handleChange}
+                    >
+                      <option value="">College-Wide / Unassigned</option>
+                      {clubs.map((c) => (
+                        <option key={c.id} value={String(c.id)}>
+                          {c.club_name} ({c.status})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {!event && (
+                    <div className="field">
+                      <label className="field-label" htmlFor="approval_status">Initial Status</label>
+                      <select
+                        id="approval_status"
+                        name="approval_status"
+                        className="select"
+                        value={form.approval_status}
+                        onChange={handleChange}
+                      >
+                        <option value="approved">Publish Immediately (Approved)</option>
+                        <option value="pending">Save as Pending Approval</option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+              )
             )}
 
             <div className="field">
@@ -147,7 +254,7 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
               </div>
 
               <div className="field">
-                <label className="field-label" htmlFor="organizer">Organizer</label>
+                <label className="field-label" htmlFor="organizer">Organizer Label</label>
                 <input
                   id="organizer"
                   name="organizer"
@@ -232,7 +339,7 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
 
             <div className="field">
               <label className="field-label" htmlFor="image_url">
-                Banner Image URL <span className="text-subtle">(optional — blank uses category artwork)</span>
+                Banner Image URL <span className="text-subtle">(optional)</span>
               </label>
               <input
                 id="image_url"
@@ -250,7 +357,15 @@ export default function EventFormModal({ open, event, onClose, onSubmit, submitt
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={submitting}>
-              {submitting ? 'Saving...' : event ? 'Save Changes' : 'Create Event'}
+              {submitting
+                ? 'Saving...'
+                : event
+                ? isRejectedEdit
+                  ? 'Save & Resubmit'
+                  : 'Save Changes'
+                : isSuperAdmin
+                ? 'Create Event'
+                : 'Submit for Approval'}
             </button>
           </div>
         </form>

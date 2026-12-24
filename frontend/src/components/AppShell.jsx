@@ -11,11 +11,19 @@ import {
   LogOut,
   Menu,
   X,
+  Building2,
+  ClipboardCheck,
+  FilePlus2,
+  BarChart3,
+  Settings,
+  UserCircle2,
+  PlusCircle,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, getHomePathForRole } from '../context/AuthContext';
+import { getRoleLabel } from '../utils/eventHelpers';
 
 export default function AppShell({ children }) {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isSuperAdmin, isClubAdmin, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -25,21 +33,51 @@ export default function AppShell({ children }) {
   };
 
   const closeSidebar = () => setSidebarOpen(false);
+  const homePath = getHomePathForRole(user?.role);
+
+  const superAdminLinks = [
+    { to: '/admin', label: 'Dashboard', icon: ShieldCheck, end: true },
+    { to: '/admin/clubs', label: 'Manage Clubs', icon: Building2 },
+    { to: '/admin/club-requests', label: 'Club Requests', icon: PlusCircle },
+    { to: '/admin/event-approvals', label: 'Event Approvals', icon: ClipboardCheck },
+    { to: '/admin/events', label: 'All Events', icon: CalendarRange },
+    { to: '/admin/users', label: 'Students & Users', icon: Users },
+    { to: '/admin/registrations', label: 'Registrations', icon: Ticket },
+    { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
+    { to: '/settings', label: 'Settings', icon: Settings },
+  ];
+
+  const clubAdminLinks = [
+    { to: '/club-admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/club-admin/club', label: 'My Club', icon: Building2 },
+    { to: '/club-admin/events?create=1', label: 'Create Event', icon: FilePlus2 },
+    { to: '/club-admin/events', label: 'Manage Events', icon: CalendarRange, end: true },
+    { to: '/club-admin/registrations', label: 'Registrations', icon: Users },
+    { to: '/club-admin/analytics', label: 'Analytics', icon: BarChart3 },
+    { to: '/settings', label: 'Settings', icon: Settings },
+  ];
 
   const studentLinks = [
-    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/events', label: 'Discover Events', icon: Compass },
+    { to: '/dashboard', label: 'Home', icon: LayoutDashboard, end: true },
+    { to: '/events', label: 'Explore Events', icon: Compass },
+    { to: '/clubs', label: 'Explore Clubs', icon: Building2 },
     { to: '/my-registrations', label: 'My Registrations', icon: Ticket },
+    { to: '/club-requests', label: 'Request a Club', icon: PlusCircle },
+    { to: '/settings', label: 'Profile', icon: UserCircle2 },
   ];
 
-  const adminLinks = [
-    { to: '/admin', label: 'Overview', icon: ShieldCheck, end: true },
-    { to: '/admin/events', label: 'Manage Events', icon: CalendarRange },
-    { to: '/admin/registrations', label: 'Registrations', icon: Users },
-    { to: '/events', label: 'Student View', icon: Compass },
-  ];
+  const navLinks = isSuperAdmin
+    ? superAdminLinks
+    : isClubAdmin
+    ? clubAdminLinks
+    : studentLinks;
 
-  const navLinks = isAdmin ? adminLinks : studentLinks;
+  const sectionLabel = isSuperAdmin
+    ? 'Super Admin Console'
+    : isClubAdmin
+    ? 'Club Admin Workspace'
+    : 'Student Portal';
+
   const initials = (user?.name || 'U')
     .split(' ')
     .map((part) => part[0])
@@ -55,8 +93,11 @@ export default function AppShell({ children }) {
       />
 
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-brand" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link to={isAdmin ? '/admin' : '/dashboard'} className="brand" onClick={closeSidebar}>
+        <div
+          className="sidebar-brand"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+        >
+          <Link to={homePath} className="brand" onClick={closeSidebar}>
             <span className="brand-mark">
               <CalendarCheck2 size={18} strokeWidth={2.3} />
             </span>
@@ -73,9 +114,7 @@ export default function AppShell({ children }) {
           </button>
         </div>
 
-        <div className="sidebar-section-label">
-          {isAdmin ? 'Admin Console' : 'Student Portal'}
-        </div>
+        <div className="sidebar-section-label">{sectionLabel}</div>
 
         <nav className="sidebar-nav">
           {navLinks.map(({ to, label, icon: Icon, end }) => (
@@ -84,7 +123,11 @@ export default function AppShell({ children }) {
               to={to}
               end={end}
               onClick={closeSidebar}
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              className={({ isActive }) => {
+                // Keep Create Event link from matching Manage Events unless query string present
+                const active = to.includes('?') ? false : isActive;
+                return `nav-link ${active ? 'active' : ''}`;
+              }}
             >
               <Icon size={17} />
               <span>{label}</span>
@@ -97,7 +140,7 @@ export default function AppShell({ children }) {
             <div className="user-avatar">{initials}</div>
             <div className="user-meta">
               <div className="user-name">{user?.name}</div>
-              <div className="user-role">{user?.role}</div>
+              <div className="user-role">{getRoleLabel(user?.role)}</div>
             </div>
           </div>
 
@@ -114,7 +157,7 @@ export default function AppShell({ children }) {
 
       <div className="app-main">
         <header className="mobile-topbar">
-          <Link to={isAdmin ? '/admin' : '/dashboard'} className="brand">
+          <Link to={homePath} className="brand">
             <span className="brand-mark">
               <CalendarCheck2 size={17} strokeWidth={2.3} />
             </span>

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Building2,
   CalendarRange,
   Users,
   TicketCheck,
-  TrendingUp,
-  Plus,
+  ClipboardCheck,
+  PlusCircle,
   AlertTriangle,
   ArrowRight,
+  Plus,
 } from 'lucide-react';
 import { api } from '../services/api';
 import StatCard from '../components/StatCard';
@@ -26,7 +28,7 @@ export default function AdminDashboard() {
     api
       .getAdminDashboard()
       .then(setData)
-      .catch((err) => setError(err.message || 'Could not load admin analytics.'))
+      .catch((err) => setError(err.message || 'Could not load college-wide dashboard.'))
       .finally(() => setLoading(false));
   }, []);
 
@@ -34,7 +36,7 @@ export default function AdminDashboard() {
     return (
       <div className="loading-screen">
         <div className="spinner" />
-        <span>Loading admin analytics...</span>
+        <span>Loading college-wide analytics...</span>
       </div>
     );
   }
@@ -47,104 +49,157 @@ export default function AdminDashboard() {
     );
   }
 
-  const { summary, categories, capacity_alerts: alerts, top_events: topEvents, recent_registrations: recent } = data;
-  const maxCategoryRegs = Math.max(...categories.map((c) => c.registrations), 1);
+  const {
+    summary,
+    club_overview: clubOverview = [],
+    categories = [],
+    capacity_alerts: alerts = [],
+    recent_registrations: recent = [],
+  } = data;
+
+  const maxCatRegs = Math.max(...categories.map((c) => c.registrations), 1);
 
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Admin Overview</h1>
+          <h1 className="page-title">Super Admin Dashboard</h1>
           <p className="page-subtitle">
-            Monitor campus event performance, student registrations, and seat capacity in real time.
+            Centralized college-wide oversight across all clubs, events, approvals, and student registrations.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
-          <Link to="/admin/registrations" className="btn btn-secondary btn-sm">
-            <Users size={15} />
-            Participants
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <Link to="/admin/event-approvals" className="btn btn-purple btn-sm">
+            <ClipboardCheck size={15} />
+            Approvals ({summary.pending_event_approvals})
           </Link>
-          <Link to="/admin/events" className="btn btn-primary btn-sm">
+          <Link to="/admin/clubs" className="btn btn-primary btn-sm">
             <Plus size={15} />
-            Manage Events
+            Manage Clubs
           </Link>
         </div>
       </div>
 
-      <div className="stats-grid">
+      <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+        <StatCard
+          label="Total Students"
+          value={summary.total_students}
+          hint={`${summary.total_club_admins} club admins · ${summary.total_super_admins} super`}
+          icon={Users}
+        />
+        <StatCard
+          label="Approved Clubs"
+          value={summary.total_clubs}
+          hint={`${summary.pending_club_requests} pending requests`}
+          icon={Building2}
+        />
         <StatCard
           label="Total Events"
           value={summary.total_events}
-          hint={`${summary.upcoming_events} upcoming · ${summary.past_events} past`}
+          hint={`${summary.upcoming_events} upcoming · ${summary.pending_event_approvals} pending`}
           icon={CalendarRange}
         />
         <StatCard
           label="Active Registrations"
           value={summary.active_registrations}
-          hint={`${summary.cancelled_registrations} cancelled`}
+          hint={`${summary.utilization_rate}% seat utilization`}
           icon={TicketCheck}
           accent
         />
-        <StatCard
-          label="Registered Students"
-          value={summary.total_students}
-          hint="Student accounts on platform"
-          icon={Users}
-        />
-        <StatCard
-          label="Seat Utilization"
-          value={`${summary.utilization_rate}%`}
-          hint={`${summary.active_registrations} / ${summary.total_capacity} total seats`}
-          icon={TrendingUp}
-        />
       </div>
+
+      {(summary.pending_club_requests > 0 || summary.pending_event_approvals > 0) && (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: 14,
+            marginBottom: 22,
+          }}
+        >
+          {summary.pending_club_requests > 0 && (
+            <Link to="/admin/club-requests" className="info-callout" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <PlusCircle size={18} />
+                <span>
+                  <strong>{summary.pending_club_requests} Pending Club {summary.pending_club_requests === 1 ? 'Request' : 'Requests'}</strong> awaiting review.
+                </span>
+              </span>
+              <ArrowRight size={15} />
+            </Link>
+          )}
+          {summary.pending_event_approvals > 0 && (
+            <Link to="/admin/event-approvals" className="info-callout" style={{ justifyContent: 'space-between', alignItems: 'center', background: 'var(--accent-soft)', borderColor: 'var(--accent-border)', color: 'var(--accent)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <ClipboardCheck size={18} />
+                <span>
+                  <strong>{summary.pending_event_approvals} Pending Event {summary.pending_event_approvals === 1 ? 'Approval' : 'Approvals'}</strong> awaiting review.
+                </span>
+              </span>
+              <ArrowRight size={15} />
+            </Link>
+          )}
+        </div>
+      )}
 
       <div className="dashboard-grid">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div className="card">
             <div className="panel-header">
               <div>
-                <h2 className="panel-title">Registrations by Category</h2>
-                <p className="panel-subtitle">Engagement across event tracks</p>
+                <h2 className="panel-title">Club-wise Event Overview</h2>
+                <p className="panel-subtitle">Events, pending submissions, and registrations by club</p>
               </div>
+              <Link to="/admin/clubs" className="btn btn-ghost btn-sm text-accent">
+                All Clubs <ArrowRight size={14} />
+              </Link>
             </div>
 
-            {categories.length === 0 ? (
-              <p className="text-muted">No event categories yet.</p>
-            ) : (
-              <div className="bar-list">
-                {categories.map((cat) => {
-                  const meta = getCategoryMeta(cat.category);
-                  const pct = Math.round((cat.registrations / maxCategoryRegs) * 100);
-                  return (
-                    <div key={cat.category} className="bar-row">
-                      <div className="bar-row-top">
-                        <span style={{ fontWeight: 600, color: meta.color }}>
-                          {cat.category}
-                        </span>
-                        <span className="text-muted tabular">
-                          {cat.registrations} regs · {cat.events} {cat.events === 1 ? 'event' : 'events'}
-                        </span>
-                      </div>
-                      <div className="progress-track" style={{ height: 8 }}>
-                        <div
-                          className="progress-fill"
-                          style={{ width: `${pct}%`, background: meta.color }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+            <div className="table-wrap" style={{ border: 'none' }}>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Club</th>
+                    <th>Events</th>
+                    <th>Pending</th>
+                    <th>Registrations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {clubOverview.slice(0, 8).map((c) => {
+                    const meta = getCategoryMeta(c.category);
+                    return (
+                      <tr key={c.id}>
+                        <td>
+                          <div style={{ fontWeight: 600 }}>{c.club_name}</div>
+                          <div style={{ fontSize: 11.5, color: meta.color }}>{c.category}</div>
+                        </td>
+                        <td className="tabular">{c.events}</td>
+                        <td className="tabular">
+                          {c.pending_events > 0 ? (
+                            <span className="badge badge-warning">{c.pending_events}</span>
+                          ) : (
+                            <span className="text-subtle">0</span>
+                          )}
+                        </td>
+                        <td className="tabular">
+                          <strong>{c.registrations}</strong>
+                          <span className="text-subtle"> / {c.capacity}</span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="card">
             <div className="panel-header">
               <div>
                 <h2 className="panel-title">Recent Registrations</h2>
-                <p className="panel-subtitle">Latest student activity across all events</p>
+                <p className="panel-subtitle">Live student activity across all clubs</p>
               </div>
               <Link to="/admin/registrations" className="btn btn-ghost btn-sm text-accent">
                 View All <ArrowRight size={14} />
@@ -160,13 +215,11 @@ export default function AdminDashboard() {
                     <div className="compact-item-main">
                       <div className="compact-item-title">
                         {reg.student?.name}{' '}
-                        <span className="text-subtle" style={{ fontWeight: 400 }}>
-                          registered for
-                        </span>{' '}
+                        <span className="text-subtle" style={{ fontWeight: 400 }}>registered for</span>{' '}
                         {reg.event?.title}
                       </div>
                       <div className="compact-item-sub">
-                        {reg.student?.email} · {formatDateTime(reg.registration_date)}
+                        {reg.event?.club_name} · {formatDateTime(reg.registration_date)}
                       </div>
                     </div>
                     <span className={`badge ${reg.status === 'registered' ? 'badge-accent' : 'badge-muted'}`}>
@@ -183,30 +236,49 @@ export default function AdminDashboard() {
           <div className="card">
             <div className="panel-header">
               <div>
+                <h2 className="panel-title">Registrations by Category</h2>
+                <p className="panel-subtitle">College-wide engagement</p>
+              </div>
+            </div>
+            <div className="bar-list">
+              {categories.map((cat) => {
+                const meta = getCategoryMeta(cat.category);
+                const pct = Math.round((cat.registrations / maxCatRegs) * 100);
+                return (
+                  <div key={cat.category} className="bar-row">
+                    <div className="bar-row-top">
+                      <span style={{ fontWeight: 600, color: meta.color }}>{cat.category}</span>
+                      <span className="text-muted tabular">{cat.registrations} regs</span>
+                    </div>
+                    <div className="progress-track" style={{ height: 8 }}>
+                      <div className="progress-fill" style={{ width: `${pct}%`, background: meta.color }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="panel-header">
+              <div>
                 <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <AlertTriangle size={16} color="#fbbf24" />
+                  <AlertTriangle size={16} color="var(--warning)" />
                   Capacity Alerts
                 </h2>
                 <p className="panel-subtitle">Upcoming events at 70%+ capacity</p>
               </div>
             </div>
-
             {alerts.length === 0 ? (
-              <p className="text-muted" style={{ fontSize: '13px' }}>
-                All upcoming events have comfortable seat availability.
-              </p>
+              <p className="text-muted" style={{ fontSize: 13 }}>All upcoming events have open capacity.</p>
             ) : (
               <div className="compact-list">
                 {alerts.map((event) => (
-                  <Link
-                    key={event.id}
-                    to={`/admin/registrations?event_id=${event.id}`}
-                    className="compact-item"
-                  >
+                  <Link key={event.id} to={`/admin/registrations?event_id=${event.id}`} className="compact-item">
                     <div className="compact-item-main">
                       <div className="compact-item-title">{event.title}</div>
                       <div className="compact-item-sub tabular">
-                        {event.registered_count}/{event.capacity} seats · {formatDate(event.event_date)}
+                        {event.club_name} · {event.registered_count}/{event.capacity} · {formatDate(event.event_date)}
                       </div>
                     </div>
                     <span className={`badge ${event.fill_percentage >= 100 ? 'badge-danger' : 'badge-warning'} tabular`}>
@@ -216,51 +288,6 @@ export default function AdminDashboard() {
                 ))}
               </div>
             )}
-          </div>
-
-          <div className="card">
-            <div className="panel-header">
-              <div>
-                <h2 className="panel-title">Top Events</h2>
-                <p className="panel-subtitle">Highest active registration counts</p>
-              </div>
-            </div>
-
-            <div className="compact-list">
-              {topEvents.map((event, index) => (
-                <div key={event.id} className="compact-item">
-                  <div
-                    style={{
-                      width: 26,
-                      height: 26,
-                      borderRadius: 7,
-                      background: index === 0 ? 'var(--accent-soft)' : 'var(--bg-surface)',
-                      border: `1px solid ${index === 0 ? 'var(--accent-border)' : 'var(--border-subtle)'}`,
-                      color: index === 0 ? 'var(--accent)' : 'var(--text-secondary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: 12,
-                      fontWeight: 700,
-                      flexShrink: 0,
-                    }}
-                    className="tabular"
-                  >
-                    {index + 1}
-                  </div>
-                  <div className="compact-item-main">
-                    <div className="compact-item-title">{event.title}</div>
-                    <div className="compact-item-sub">{event.category}</div>
-                  </div>
-                  <span className="tabular" style={{ fontWeight: 600, fontSize: 13 }}>
-                    {event.registered_count}
-                    <span className="text-subtle" style={{ fontWeight: 400 }}>
-                      /{event.capacity}
-                    </span>
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>

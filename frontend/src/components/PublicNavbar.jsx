@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { CalendarCheck2, LogIn, UserPlus, LayoutDashboard } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { CalendarCheck2, LogIn, UserPlus, LayoutDashboard, Building2, Compass } from 'lucide-react';
+import { useAuth, getHomePathForRole } from '../context/AuthContext';
 
 export default function PublicNavbar() {
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   return (
     <header className="public-nav">
@@ -16,13 +16,21 @@ export default function PublicNavbar() {
         </Link>
 
         <nav className="public-nav-links">
+          <Link to="/clubs" className="btn btn-ghost btn-sm">
+            <Building2 size={15} />
+            Explore Clubs
+          </Link>
+          <Link to="/events" className="btn btn-ghost btn-sm">
+            <Compass size={15} />
+            Events
+          </Link>
           {isAuthenticated ? (
             <Link
-              to={isAdmin ? '/admin' : '/dashboard'}
+              to={getHomePathForRole(user?.role)}
               className="btn btn-primary btn-sm"
             >
               <LayoutDashboard size={15} />
-              Go to Dashboard
+              Dashboard
             </Link>
           ) : (
             <>

@@ -1,89 +1,39 @@
-# CampusConnect — 7-Slide Presentation Outline & Speaker Notes
-
-> Open `docs/CampusConnect_Presentation.html` in a browser for the styled dark charcoal + lime green slide deck (Arrow keys to navigate, `Ctrl+P` → Save as PDF).
-
----
+# CampusConnect — Multi-Club Platform Presentation Outline (7 Slides)
 
 ## Slide 1: Project Title & Overview
-- **Title**: CampusConnect — Smart Campus Event Management System
-- **Tagline**: *One Campus. Every Opportunity. One Platform.*
-- **Metadata**: Varnio Developer Internship Assessment · Deadline: 25 December 2026 · Built by `[YOUR NAME]`
-- **Speaker Notes**:
-  "CampusConnect is a full-stack web application designed to centralize how college students discover, register for, and track campus events while giving administrators a dedicated console to manage events and monitor seat capacity."
+- **Title:** CampusConnect — Centralized Multi-Club Campus Event Management Platform
+- **Tagline:** *One Campus. Every Club. One Platform.*
+- **Stack:** React 18, Vite 6, Flask 3.1, SQLAlchemy 2.1, PyJWT, SQLite (PostgreSQL-ready on Render)
 
----
+## Slide 2: Problem Statement
+- Announcements scattered across WhatsApp groups, posters, and spreadsheets.
+- Duplicate registrations, overbooked workshops, and missed deadlines.
+- No centralized oversight for college administrators or isolated tooling for individual clubs.
 
-## Slide 2: Problem Statement & Existing Challenges
-- **Scattered Information**: Hackathons, workshops, and fests are buried across WhatsApp groups, posters, and email threads.
-- **Missed Deadlines**: Students learn about events too late or cannot tell whether seats remain open.
-- **Manual Tracking**: Organizers rely on spreadsheets and disconnected Google Forms, leading to duplicates and overbooking.
-- **No Analytics**: Administrators lack a single view of category interest, attendance, or capacity alerts.
-- **Speaker Notes**:
-  "Every semester students miss valuable hackathons and workshops simply because announcements get lost in chat groups. Organizers face the opposite pain: manually checking duplicate form submissions and counting seats."
+## Slide 3: Solution — Three Role-Based Workspaces
+- **Super Admin (College Admin):** Club CRUD, club request review, Club Admin assignment, event approval queue, user/role management, college-wide analytics, CSV export.
+- **Club Admin:** Dedicated club workspace, event submission/editing/resubmission, rejection feedback view, operational status control, private club-scoped registrations & CSV export.
+- **Student:** Single account to explore approved clubs & events, filter by club/category/date, live seat counts, one-click registration & cancellation, request new clubs.
 
----
+## Slide 4: Architecture & Security Hardening
+- **Backend:** Flask Blueprints (`auth`, `clubs`, `events`, `registrations`, `club_admin`, `admin`) + SQLAlchemy ORM + safe idempotent `migrations.py`.
+- **Security Controls:**
+  - Mandatory `SECRET_KEY` in production (`FLASK_ENV=production` / `RENDER=true`).
+  - `token_version` JWT revocation on password change.
+  - Per-IP sliding-window rate limiting on `/api/auth/login` and `/api/auth/register`.
+  - Strict server-side club ownership checks (`403 Forbidden` on cross-club access).
+  - Public club responses strip admin emails and internal membership IDs.
+  - Concurrency-safe seat capacity locking (`BEGIN IMMEDIATE` / `SELECT ... FOR UPDATE`).
+  - CSV formula-injection neutralization and DB `CheckConstraint`s.
 
-## Slide 3: Proposed Solution & Key Features
-- **Student Portal**:
-  - Centralized event discovery with search, category pills, date filter, and upcoming/past toggle
-  - Live seat availability & deadline status on every event
-  - One-click registration with duplicate prevention, full-capacity protection, and cancellation
-  - Personal "My Registrations" tracker
-- **Admin Console**:
-  - Secure role-based admin access (`403` for students)
-  - Full event CRUD (Create, Edit, Delete) with input validation
-  - Analytics dashboard with category engagement bars and capacity alerts
-  - Filterable participant directory with CSV export
-- **Speaker Notes**:
-  "CampusConnect solves both sides cleanly in one platform: a fast discovery and registration workflow for students, and a real-time management and analytics console for administrators."
+## Slide 5: Event Approval & Club Lifecycle Workflows
+- Club Rep requests club (`pending`) → Super Admin approves/rejects → Approving promotes requester to `club_admin`.
+- Club Admin creates event (`pending`) → Super Admin approves or rejects with reason → Rejected event shows reason → Club Admin edits & resubmits → Approved events appear to students.
 
----
+## Slide 6: Testing & Verification
+- Automated regression suite: `backend/tests/test_regression.py` covering auth, rate limiting, JWT revocation, PII hiding, malformed JSON handling, strict RBAC, cross-club `403` isolation, concurrency-safe capacity checks, status transitions, and CSV export.
+- Production build verified via `vite build` with dark navy + cyan/purple design system.
 
-## Slide 4: Technology Stack & Architecture
-- **Frontend**: React 18, Vite, JavaScript, HTML5, CSS3 (custom design system), React Router, Lucide React
-- **Backend**: Python, Flask, Flask-SQLAlchemy, Flask-Cors, PyJWT, Werkzeug
-- **Database**: SQLite with normalized relational tables (`users`, `events`, `registrations`)
-- **Request Flow**: `React Frontend` → `api.js (JWT Bearer)` → `Vite Proxy (/api)` → `Flask REST Blueprints` → `SQLAlchemy ORM` → `SQLite`
-- **Security**: Hashed passwords, signed JWT tokens, server-side role guards, `UNIQUE(user_id, event_id)` constraint.
-- **Speaker Notes**:
-  "I intentionally chose a clean, lightweight stack with no unnecessary frameworks so the architecture is reliable, fast to run locally, and easy to maintain."
-
----
-
-## Slide 5: Implementation Screenshots & Workflow
-- **Add your real screenshots here before submission**:
-  1. Landing Page / Student Dashboard
-  2. Event Discovery with Search & Category Filters
-  3. Event Details & Live Registration Status
-  4. Admin Dashboard Analytics & Manage Events Table
-- **End-to-End Student Flow**: Sign up / Log in → Browse & filter → View live seats → Register → Track / Cancel in My Registrations.
-- **End-to-End Admin Flow**: Log in as Admin → Create/Edit event → Monitor capacity alerts → Filter participants → Export CSV.
-- **Speaker Notes**:
-  "Replace the screenshot placeholders on Slide 5 of the HTML deck with real screenshots captured from your running local app after completing `npm run dev`."
-
----
-
-## Slide 6: Challenges Faced & How They Were Resolved
-1. **Preventing Duplicate & Overbooked Registrations**:
-   - *Fix*: Added both a database-level `UNIQUE(user_id, event_id)` constraint and server-side seat count/deadline checks returning `409 Conflict` / `400 Bad Request`.
-2. **Re-registering After Cancellation**:
-   - *Fix*: Instead of failing on the unique constraint, cancelling marks `status = 'cancelled'` (preserving history and freeing the seat), and re-registering reactivates that same row cleanly.
-3. **Preventing Privilege Escalation**:
-   - *Fix*: Public `/api/auth/register` ignores any incoming `role` field and always assigns `'student'`. Every admin endpoint uses `@admin_required`.
-4. **Offline-Safe Visual Polish**:
-   - *Fix*: Built custom category-specific SVG/gradient banners (`CategoryBanner.jsx`) with graceful fallback when no external `image_url` is set.
-- **Speaker Notes**:
-  "Also add one personal challenge you solved during your own local testing so evaluators hear your authentic debugging process."
-
----
-
-## Slide 7: Future Improvements & Conclusion
-- **Future Roadmap**:
-  - Email/SMS reminders before deadlines and event start times
-  - QR code e-tickets and attendance check-in scanner
-  - Team registration mode for hackathons and competitions
-  - PostgreSQL migration & cloud deployment for campus-wide scale
-  - Calendar export (`.ics` / Google Calendar integration)
-- **Conclusion**:
-  - CampusConnect delivers a complete, tested, responsive, role-secured event management platform ready for real campus use.
-  - **Thank you — Q&A!**
+## Slide 7: Deployment & Future Roadmap
+- **Deployment:** Frontend on Vercel (`frontend/vercel.json`) · Backend on Render (`render.yaml`, `backend/Procfile`, `gunicorn app:app`).
+- **Future Enhancements:** Student self-join club memberships, SMTP email notifications, image file uploads, forgot-password flow, Redis-backed rate limiting.

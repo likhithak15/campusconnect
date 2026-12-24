@@ -18,7 +18,7 @@ export default function ConfirmModal({
       <div className="modal modal-sm" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <AlertTriangle size={18} color={variant === 'danger' ? '#f87171' : '#fbbf24'} />
+            <AlertTriangle size={18} color={variant === 'danger' ? 'var(--danger)' : 'var(--warning)'} />
             <h3 className="modal-title">{title}</h3>
           </div>
           <button type="button" className="icon-btn" onClick={onCancel} aria-label="Close modal">
