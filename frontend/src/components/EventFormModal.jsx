@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { X, AlertCircle, Info } from 'lucide-react';
 import { EVENT_CATEGORIES } from '../utils/eventHelpers';
 
+const EMPTY_CLUBS = [];
+
 const EMPTY_FORM = {
   title: '',
   description: '',
@@ -23,42 +25,47 @@ export default function EventFormModal({
   onClose,
   onSubmit,
   submitting,
-  clubs = [],
+  clubs = EMPTY_CLUBS,
   lockedClub = null,
   isSuperAdmin = false,
 }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState('');
 
+  const eventId = event?.id ?? null;
+  const lockedClubId = lockedClub?.id ?? null;
+  const firstClubId = clubs[0]?.id ?? null;
+
   useEffect(() => {
-    if (open) {
-      if (event) {
-        setForm({
-          title: event.title || '',
-          description: event.description || '',
-          category: event.category || 'Workshop',
-          event_date: event.event_date || '',
-          event_time: event.event_time || '',
-          venue: event.venue || '',
-          organizer: event.organizer || '',
-          registration_deadline: event.registration_deadline || '',
-          capacity: event.capacity ?? 50,
-          image_url: event.image_url || '',
-          club_id: event.club_id ? String(event.club_id) : '',
-          approval_status: event.approval_status || 'approved',
-        });
-      } else {
-        const defaultClub = lockedClub || (clubs.length > 0 ? clubs[0] : null);
-        setForm({
-          ...EMPTY_FORM,
-          club_id: defaultClub ? String(defaultClub.id) : '',
-          organizer: defaultClub ? defaultClub.club_name : '',
-          approval_status: isSuperAdmin ? 'approved' : 'pending',
-        });
-      }
-      setError('');
+    if (!open) return;
+    if (event) {
+      setForm({
+        title: event.title || '',
+        description: event.description || '',
+        category: event.category || 'Workshop',
+        event_date: event.event_date || '',
+        event_time: event.event_time || '',
+        venue: event.venue || '',
+        organizer: event.organizer || '',
+        registration_deadline: event.registration_deadline || '',
+        capacity: event.capacity ?? 50,
+        image_url: event.image_url || '',
+        club_id: event.club_id ? String(event.club_id) : '',
+        approval_status: event.approval_status || 'approved',
+      });
+    } else {
+      const defaultClub = lockedClub || (clubs.length > 0 ? clubs[0] : null);
+      setForm({
+        ...EMPTY_FORM,
+        club_id: defaultClub ? String(defaultClub.id) : '',
+        organizer: defaultClub ? defaultClub.club_name : '',
+        approval_status: isSuperAdmin ? 'approved' : 'pending',
+      });
     }
-  }, [open, event, clubs, lockedClub, isSuperAdmin]);
+    setError('');
+    // Only reset when the modal opens or target event/club identity changes — never on every keystroke.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, eventId, lockedClubId, firstClubId, isSuperAdmin]);
 
   if (!open) return null;
 
