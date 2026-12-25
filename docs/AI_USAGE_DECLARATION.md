@@ -2,59 +2,145 @@
 
 ## 1. AI Tools Used
 
-- **Antigravity (AI Coding Assistant)** — used for project scaffolding, generating initial backend/frontend code, designing the CSS theme, writing the automated backend API test script, and drafting documentation templates.
-- `[FILL IN: List any other AI tools you used, e.g., ChatGPT, GitHub Copilot, Gemini web, or write "None"]`
+The following AI tools were used as development assistants during the implementation of CampusConnect:
+
+- **Antigravity (AI Coding Assistant):** Used for project scaffolding, generating and improving frontend and backend code, implementing application features, designing the user interface, debugging, writing automated backend test scripts, and preparing technical documentation.
+- **ChatGPT (OpenAI):** Used for understanding technical concepts, planning application architecture, improving prompts, debugging development issues, reviewing code explanations, preparing documentation, and structuring the project presentation.
+
+AI tools were used as development aids. The generated outputs were reviewed, integrated, and tested as part of the project development process.
 
 ---
 
-## 2. What AI Generated
+## 2. How AI Tools Supported the Development
 
-During development, the AI assistant generated:
-1. **Backend (`backend/`)**: Flask app structure (`app.py`, `config.py`), SQLAlchemy models (`models.py`), JWT helpers (`auth_utils.py`), REST route blueprints (`routes/auth.py`, `routes/events.py`, `routes/registrations.py`, `routes/admin.py`), and sample seed script (`seed.py`).
-2. **Frontend (`frontend/`)**: Vite/React configuration, centralized API service (`services/api.js`), auth & toast contexts, reusable UI components (`AppShell`, `EventCard`, `CategoryBanner`, modals), all student and admin pages, and the dark charcoal + lime green design system (`App.css`).
-3. **Automated Backend Verification**: A test script covering 44 API, RBAC, validation, and SQLite persistence checks.
-4. **Documentation Drafts**: Initial `README.md`, 7-slide presentation outline (`docs/PRESENTATION_OUTLINE.md`), HTML slide deck (`docs/CampusConnect_Presentation.html`), and this AI declaration template.
+AI tools were used as supporting resources during the development of CampusConnect. They helped me understand technical concepts, explore implementation approaches, troubleshoot errors, and improve the application.
+
+The assistance included:
+
+- **Project Planning:** Exploring the application architecture, identifying suitable technologies, and organizing the development workflow.
+- **Frontend Development:** Getting assistance with React components, UI improvements, styling, and responsive layouts.
+- **Backend Development:** Getting guidance on Flask routes, database models, authentication, and REST API implementation.
+- **Feature Development:** Receiving implementation suggestions for student event management, club administration, event approval, and registration workflows.
+- **Debugging:** Understanding errors, investigating unexpected application behavior, and exploring possible solutions.
+- **Testing:** Preparing test scenarios and understanding automated backend test results.
+- **Documentation:** Getting assistance with organizing technical documentation and presentation content.
+
+AI-generated suggestions and code were used as development assistance and were reviewed and integrated into the project.
+
+## 3. My Personal Contributions and Responsibilities
+
+I was actively involved in planning, developing, configuring, and preparing CampusConnect for demonstration.
+
+### Project Planning and Design
+- Identified the need for a centralized campus event management platform.
+- Developed the concept of bringing multiple college clubs and their events into one platform.
+- Defined the three user roles: Student, Club Admin, and Super Admin.
+- Planned the club request, club approval, event submission, and event approval workflows.
+- Selected and worked with the technologies used in the application.
+
+### Application Development
+- Worked on frontend and backend integration.
+- Configured the application structure and development environment.
+- Worked on implementing and refining the different user workflows.
+- Reviewed the application interface and made improvements to the overall user experience.
+- Worked on understanding authentication, authorization, database operations, and API communication.
+
+### Testing and Debugging
+- Ran the application locally and in the deployed environment.
+- Checked the major student and administrator workflows.
+- Investigated application errors and worked on resolving development issues.
+- Reviewed backend automated test results.
+- Checked the behavior of registration, cancellation, role-based access, and event management functionality.
+
+### Deployment and Project Management
+- Maintained the source code using Git and GitHub.
+- Managed project updates and repository synchronization.
+- Deployed the frontend through Vercel.
+- Deployed the backend through Render.
+- Prepared the README, technical documentation, and project presentation.
+
+Through this project, I gained practical experience in full-stack application development, database management, REST API integration, authentication, deployment, debugging, and software project development.
+
+## 4. Technical Challenges Encountered
+
+During development, I encountered several technical challenges.
+
+### Challenge 1: Database Migration and Role Management
+
+The initial application structure required an upgrade to support three distinct roles: Student, Club Admin, and Super Admin.
+
+This required changes to the database structure and role-management logic while preserving existing data.
+
+### Challenge 2: Multi-Club Data Isolation
+
+Since multiple clubs operate within the same platform, it was important to ensure that each Club Admin could manage only their assigned club.
+
+This required server-side ownership validation and authorization checks to prevent unauthorized access to other clubs' information.
+
+### Challenge 3: Event Registration and Seat Management
+
+The application needed to prevent duplicate registrations and registrations beyond an event's available capacity.
+
+Registration cancellation and re-registration also needed to be handled correctly.
+
+### Challenge 4: Frontend Form State Management
+
+Some frontend forms experienced unwanted resetting behavior because of React state and effect dependencies.
+
+This required reviewing component state management and stabilizing dependencies.
+
+### Challenge 5: Local Environment and Deployment
+
+During development, I encountered Windows PowerShell command-execution issues, Python environment configuration problems, and deployment configuration challenges.
+
+I also had to understand the differences between local development environments and cloud deployment environments.
 
 ---
 
-## 3. What I Personally Modified, Tested, and Implemented
+## 5. How These Challenges Were Addressed
 
-> **[VERIFY & FILL IN YOURSELF — Describe only what you actually did:]**
+- Updated database migration logic to support the additional user roles while preserving existing records.
+- Implemented server-side club ownership checks to enforce multi-club data isolation.
+- Improved event registration validation to prevent duplicate registrations and overbooking.
+- Reviewed registration cancellation and re-registration behavior.
+- Improved React form state management to prevent unwanted resets.
+- Configured the Python virtual environment and backend dependencies.
+- Worked with Node.js and npm to execute the React application.
+- Configured frontend and backend deployment using Vercel and Render.
+- Reviewed automated API test results and used debugging to resolve development issues.
 
-- Environment setup on my local machine (installing Node.js if needed, creating/running the venv, launching both servers): `[FILL IN]`
-- UI/content customizations I personally made (e.g., adjusting copy, adding custom event images, tweaking colors, replacing slide placeholders with real screenshots): `[FILL IN]`
-- End-to-end manual testing I personally ran in the browser:
-  - `[ ]` Registered a new student account and logged in/out
-  - `[ ]` Searched events, filtered by category, date, and upcoming/past
-  - `[ ]` Registered for an event, checked duplicate block, cancelled, and verified seat count updated
-  - `[ ]` Logged in as admin, created/edited/deleted an event, inspected registrations, and exported CSV
-  - `[ ]` Confirmed student accounts cannot access `/admin` routes
-- Code review & understanding: `[FILL IN: Briefly explain which files you studied so you can walk evaluators through them]`
-
----
-
-## 4. One Technical Issue Encountered
-
-> **Real issue observed during initial build (you may keep this if you verify it, or replace it with your own):**
-
-- **PowerShell Quote-Escaping & Environment Alias Issue on Windows**:
-  - Running `python --version` in PowerShell invoked the Windows Store stub instead of the installed Python 3.14 interpreter (`C:\Users\<User>\AppData\Local\Python\bin\python.exe`), and an inline `python -c "..."` API test script hit a syntax error due to nested quote escaping in PowerShell.
-  - Additionally, **Node.js / npm** was not installed in PATH at scaffold time, so the frontend build (`npm install` / `npm run build`) could not be executed until Node.js LTS is installed locally.
-- `[FILL IN: Optionally describe an additional UI/runtime issue you encountered and fixed during your own browser testing]`
+The backend automated test suite was used to verify important areas such as authentication, role-based access, duplicate registration prevention, capacity validation, cancellation, and database operations.
 
 ---
 
-## 5. How That Issue Was Resolved
+## 6. Future Improvements
 
-- Invoked the real Python executable directly and isolated backend dependencies inside a dedicated virtual environment (`backend\.venv`).
-- Moved the automated backend test suite into a standalone Python file (`test_api.py`) rather than an inline PowerShell string, which then ran cleanly and passed all **44 checks** (auth, RBAC `403`, duplicate `409`, capacity `409`, cancellation seat release, re-registration reactivation, and cascade delete).
-- `[FILL IN: Confirm how you installed Node.js, ran npm install && npm run dev / npm run build, and verified the full UI in your browser]`
+Potential improvements identified for future development include:
+
+- QR-code-based event check-in.
+- Email notifications and event reminders.
+- Waitlist management for fully booked events.
+- Student club membership requests.
+- Event calendar integration.
+- Password recovery and email verification.
+- Advanced analytics for club administrators.
+- Improved automated frontend testing.
+- Enhanced audit logging and monitoring.
+
+These improvements can further increase the platform's usability, scalability, and reliability.
 
 ---
 
-## Integrity Confirmation
+## 7. Integrity Confirmation
 
-I confirm that this declaration accurately reflects the AI assistance used and the work I personally reviewed, modified, and verified.
+I confirm that AI tools were used as development assistants during the creation of CampusConnect.
 
-**Signature:** `[FILL IN: Your Name]`  
-**Date:** `[FILL IN: Date]`
+I have disclosed the AI tools used and the areas where AI assistance contributed to the project. I also participated in project configuration, feature planning, customization, debugging, testing, deployment, and documentation.
+
+I take responsibility for the submitted project and for explaining its architecture, implementation, functionality, and technical decisions during evaluation.
+
+**Name:** Likhitha Kottakota
+
+**Project:** CampusConnect – Multi-Club Campus Event Management Platform
+
+**Date:** 25 December 2026
